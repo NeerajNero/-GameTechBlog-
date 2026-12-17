@@ -20,6 +20,8 @@ Create a local draft with `npm.cmd --prefix apps/web run article:new -- "Title" 
 3. **Frontmatter contract** — all required by `apps/web/lib/content/frontmatter.ts`:
    - `title`, `slug`, `description`, `category`, `tags[]`, `author`, `publishedAt`, `updatedAt`, `featured`, `draft`, `seoTitle`, `seoDescription`
    - Optional: `coverImage`, `coverImageAlt` (required if coverImage is a real image), `coverImageCredit`, `quickTake`
+   - Use `author: "Neeraj Sharma"` for Neeraj's articles and spell his name the same way in photo and screenshot credits. Preserve the actual creator's name for third-party media.
+   - For a YouTube channel link, use `siteConfig.youtubeUrl` from `apps/web/lib/site/config.ts` as the reference. The handle is `@GameTechGuidess`, with two final `s` characters. Use the specific video URL when citing a video.
    - Reuse categories/tags from existing articles (`apps/web/lib/content/taxonomy.ts`); a new category needs a description added there.
 4. **Structure** (scan-friendly pattern from `docs/content-site-patterns.md`):
    - Strong 2–3 sentence intro, no throat-clearing.

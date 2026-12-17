@@ -1,5 +1,11 @@
 # Agent Index
 
+## Public name and YouTube
+
+- Use **Neeraj Sharma** for the site's author byline, profile, and credits for Neeraj's own photos and screenshots.
+- Use **@GameTechGuidess** for YouTube, including the final double `s`. The channel URL is `https://www.youtube.com/@GameTechGuidess`.
+- Use `apps/web/lib/site/config.ts` as the reference for the public author name and YouTube URL. Check any new byline, credit, or channel link against it before review.
+
 ## Article requests in chat
 
 When Neeraj supplies a blog topic or asks for a post, follow the tracked
