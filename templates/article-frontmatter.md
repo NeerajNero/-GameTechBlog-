@@ -10,7 +10,7 @@ description: ""
 category: ""
 tags:
   - ""
-author: "Neeraj Kumar Sharma"
+author: "Neeraj Sharma"
 publishedAt: "YYYY-MM-DD"
 updatedAt: "YYYY-MM-DD"
 coverImage: ""

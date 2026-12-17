@@ -70,7 +70,7 @@ Example:
 ```yaml
 coverImage: "https://res.cloudinary.com/{cloud-name}/image/upload/.../gaming-tech-blog/articles/{article-slug}/cover.webp"
 coverImageAlt: "Home router setup with Ethernet cable for PS Remote Play and Steam Link"
-coverImageCredit: "Photo by Neeraj Kumar Sharma."
+coverImageCredit: "Photo by Neeraj Sharma."
 ```
 
 ## Post-Update Verification

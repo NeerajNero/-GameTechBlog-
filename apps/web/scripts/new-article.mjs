@@ -24,7 +24,7 @@ Add your notes, evidence and a relevant internal link here.
 `;
 const draft = matter.stringify(body, {
   title, slug, description: title, category, tags,
-  author: "Neeraj Kumar Sharma", publishedAt: date, updatedAt: date,
+  author: "Neeraj Sharma", publishedAt: date, updatedAt: date,
   featured: false, draft: true, seoTitle: title, seoDescription: title
 });
 try {

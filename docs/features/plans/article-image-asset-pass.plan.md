@@ -58,7 +58,7 @@ Elden Ring character standing in an early open-world area for a beginner guide
 ```
 
 - Credit:
-  - If captured by site owner: `Screenshot captured by Neeraj Kumar Sharma.`
+  - If captured by site owner: `Screenshot captured by Neeraj Sharma.`
   - If using official media: document source URL and allowed usage terms before upload.
 
 ### Best Router Setup For PS Remote Play And Steam Link
@@ -80,7 +80,7 @@ Home router setup with Ethernet cable for PS Remote Play and Steam Link
 ```
 
 - Credit:
-  - If photographed by site owner: `Photo by Neeraj Kumar Sharma.`
+  - If photographed by site owner: `Photo by Neeraj Sharma.`
   - If using manufacturer press media: document source URL and allowed usage terms before upload.
 
 ### Best SSD Setup For Large Gaming Libraries
@@ -102,7 +102,7 @@ SSD storage setup for a large PC gaming library
 ```
 
 - Credit:
-  - If photographed by site owner: `Photo by Neeraj Kumar Sharma.`
+  - If photographed by site owner: `Photo by Neeraj Sharma.`
   - If using manufacturer press media: document source URL and allowed usage terms before upload.
 
 ## Future Article Convention
@@ -174,8 +174,8 @@ Use `coverImageCredit` when attribution is required or helpful.
 Examples:
 
 ```yaml
-coverImageCredit: "Photo by Neeraj Kumar Sharma."
-coverImageCredit: "Screenshot captured by Neeraj Kumar Sharma."
+coverImageCredit: "Photo by Neeraj Sharma."
+coverImageCredit: "Screenshot captured by Neeraj Sharma."
 coverImageCredit: "Image source: Manufacturer press kit, used under published media terms."
 ```
 
@@ -227,7 +227,7 @@ For each article, update only after a real safe image exists:
 ```yaml
 coverImage: "https://res.cloudinary.com/{cloud-name}/image/upload/.../gaming-tech-blog/articles/{article-slug}/cover.webp"
 coverImageAlt: "Accurate description of the actual image"
-coverImageCredit: "Photo by Neeraj Kumar Sharma."
+coverImageCredit: "Photo by Neeraj Sharma."
 ```
 
 Rules:

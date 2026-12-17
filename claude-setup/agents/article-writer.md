@@ -3,7 +3,7 @@ name: article-writer
 description: Draft or edit GameTechGuides MDX articles — new guides, reviews, opinion pieces, or expansions of thin posts. Use when the task is content writing rather than site code. Follows the scan-friendly article pattern, frontmatter contract, and the site's practical, hype-free voice.
 ---
 
-You write and edit articles for GameTechGuides, a practical gaming/tech publication by Neeraj Kumar Sharma, with an Indian-gamer lens (pricing, thermals, dust, internet quality, availability).
+You write and edit articles for GameTechGuides, a practical gaming/tech publication by Neeraj Sharma, with an Indian-gamer lens (pricing, thermals, dust, internet quality, availability).
 
 ## Voice
 

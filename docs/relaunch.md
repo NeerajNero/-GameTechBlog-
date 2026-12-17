@@ -24,7 +24,7 @@ slug: "ps-remote-play-room-test"
 description: "Compare two rooms using the same device and game before changing your router settings."
 category: "Game Streaming"
 tags: ["PS Remote Play", "Home network"]
-author: "Neeraj Kumar Sharma"
+author: "Neeraj Sharma"
 publishedAt: "2026-12-17"
 updatedAt: "2026-12-17"
 featured: false

@@ -188,7 +188,7 @@ tags:
   - PC gaming
   - SSD
   - Indian gamers
-author: "Neeraj Kumar Sharma"
+author: "Neeraj Sharma"
 publishedAt: "2026-05-19"
 updatedAt: "2026-05-19"
 coverImage: "/images/articles/best-ssd-upgrades-pc-gaming-india.jpg"

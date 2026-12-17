@@ -117,7 +117,7 @@ tags:
   - PC gaming
   - SSD
   - Indian gamers
-author: "Neeraj Kumar Sharma"
+author: "Neeraj Sharma"
 publishedAt: "2026-05-19"
 updatedAt: "2026-05-19"
 coverImage: "https://res.cloudinary.com/<cloud-name>/image/upload/.../cover.webp"
