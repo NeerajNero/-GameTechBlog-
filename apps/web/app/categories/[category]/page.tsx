@@ -60,7 +60,7 @@ export default function CategoryPage({ params }: CategoryPageProps) {
           description={category.description}
           level={1}
         />
-        <p className="inline-flex rounded-md bg-white px-3 py-1.5 text-sm font-bold text-slate-600 ring-1 ring-slate-200">
+        <p className="inline-flex rounded-md bg-surface px-3 py-1.5 text-sm font-bold text-slate-600 ring-1 ring-slate-200">
           {category.count} {category.count === 1 ? "article" : "articles"}
         </p>
       </div>
@@ -75,7 +75,7 @@ export default function CategoryPage({ params }: CategoryPageProps) {
               <Link
                 key={item.slug}
                 href={`/categories/${item.slug}`}
-                className="rounded-md border border-slate-200 bg-white px-3 py-1.5 text-sm font-bold text-slate-600 hover:border-circuit/40 hover:text-circuit"
+                className="rounded-md border border-slate-200 bg-surface px-3 py-1.5 text-sm font-bold text-slate-600 hover:border-circuit/40 hover:text-circuit"
               >
                 {item.label}
               </Link>

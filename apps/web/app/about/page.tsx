@@ -1,4 +1,5 @@
 import { StaticPage } from "@/components/layout/static-page";
+import { siteConfig } from "@/lib/site/config";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = createPageMetadata({
@@ -12,13 +13,15 @@ export default function AboutPage() {
   return (
     <StaticPage
       eyebrow="About"
-      title="Practical gaming and tech guidance"
-      description="GameTechGuides is a live gaming and tech publication for players who want useful setup advice, honest impressions, and clear upgrade context without hype.">
+      title={`Hi, I’m ${siteConfig.author}`}
+      description="I write about the games I play, the hardware I use and the projects I build at home.">
       <p>
-        GameTechGuides covers gaming guides, gaming tech, hardware and setup notes,
-        game streaming, retro and nostalgia pieces, and player-focused opinion articles.
-        The goal is to help readers make better decisions before changing settings,
-        buying gear, or spending time on a new game.
+        I split my gaming time between PC, PS5 and Xbox Series X. On the engineering
+        side, I turned an old laptop into a private home server. You can explore
+        my engineering projects and gaming skills in{" "}
+        <a className="font-bold text-circuit underline underline-offset-4" href={siteConfig.portfolioUrl}>
+          my portfolio at neerajnero.com
+        </a>.
       </p>
       <p>
         The site is written for PC players, console owners, streamers, handheld users,

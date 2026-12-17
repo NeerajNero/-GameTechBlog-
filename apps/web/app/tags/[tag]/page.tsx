@@ -62,7 +62,7 @@ export default function TagPage({ params }: TagPageProps) {
           description={`Focused articles and guides connected to ${tag.label}.`}
           level={1}
         />
-        <p className="inline-flex rounded-md bg-white px-3 py-1.5 text-sm font-bold text-slate-600 ring-1 ring-slate-200">
+        <p className="inline-flex rounded-md bg-surface px-3 py-1.5 text-sm font-bold text-slate-600 ring-1 ring-slate-200">
           {tag.count} {tag.count === 1 ? "article" : "articles"}
         </p>
       </div>
@@ -77,7 +77,7 @@ export default function TagPage({ params }: TagPageProps) {
               <Link
                 key={item.slug}
                 href={`/tags/${item.slug}`}
-                className="rounded-md border border-slate-200 bg-white px-3 py-1.5 text-sm font-bold text-slate-600 hover:border-circuit/40 hover:text-circuit"
+                className="rounded-md border border-slate-200 bg-surface px-3 py-1.5 text-sm font-bold text-slate-600 hover:border-circuit/40 hover:text-circuit"
               >
                 {item.label}
               </Link>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Script from "next/script";
+import "@fontsource-variable/manrope";
 import "./globals.css";
 import { SiteShell } from "@/components/layout/site-shell";
 import { siteConfig } from "@/lib/site/config";
@@ -35,8 +36,19 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   const adSenseClientId = getAdSenseClientId();
 
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Set the palette before the first paint, including on static pages. */}
+        <script dangerouslySetInnerHTML={{ __html: `
+          (function () {
+            var theme;
+            try { theme = localStorage.getItem("gtg-theme"); } catch {}
+            if (theme !== "light" && theme !== "dark") {
+              theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            }
+            document.documentElement.dataset.theme = theme;
+          })();
+        ` }} />
         {adSenseClientId ? (
           <Script
             id="adsense-loader"

@@ -31,7 +31,9 @@ export default function PrivacyPolicyPage() {
         reader profiles.
       </p>
 
-      <h2>Cookies</h2>
+      <h2>Display preferences</h2>
+        <p>Choosing Light or Dark saves that preference in this browser&apos;s local storage. Choosing System clears the saved preference and follows your device settings.</p>
+        <h2>Cookies</h2>
       <p>
         Cookies are small files stored by your browser. GameTechGuides itself does not
         set cookies for accounts or tracking, but third-party services used on the

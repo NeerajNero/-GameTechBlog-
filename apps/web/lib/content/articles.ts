@@ -56,7 +56,8 @@ export function getRecentArticles(limit = 6): Article[] {
 }
 
 export function getArticleBySlug(slug: string): Article | undefined {
-  return getPublishedArticles().find((article) => article.slug === slug);
+  const includeDrafts = process.env.NODE_ENV === "development" && process.env.GTG_PREVIEW_DRAFTS === "1";
+  return getAllArticles({ includeDrafts }).find((article) => article.slug === slug);
 }
 
 export function getArticleSlugs(): string[] {

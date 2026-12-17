@@ -60,6 +60,21 @@ NEXT_PUBLIC_SITE_URL=https://gametechguides.com VERCEL_ENV=production pnpm --dir
 
 ## Content Workflow
 
+Start in chat with a topic, for example “I want to write about my first month running a home server.” The [article workflow](claude-setup/skills/publish-article/SKILL.md) covers the interview, draft, images, SEO and a local preview. Ask for edits in chat. Say “Publish this version” when ready. Until then the article stays a draft. The commands below are available for manual use.
+
+See the [relaunch and publishing plan](docs/relaunch.md) for a worked example and the first four weeks.
+
+With dependencies installed, run these commands from the repository root.
+
+```powershell
+npm.cmd --prefix apps/web run article:new -- "My SSD setup" "Gaming Hardware" "SSD" "PC gaming"
+npm.cmd --prefix apps/web run article:preview
+```
+
+The first command creates a new draft without overwriting existing files. Its first argument is the title, followed by the category and any tags. Open the printed URL on 127.0.0.1. Only the preview server renders drafts by direct URL. Public lists and the sitemap exclude them.
+
+Replace the sample text, description and SEO description, add your media, and confirm both dates. Stop the preview with Ctrl+C. When ready for publication, set `draft: false` and run `npm.cmd --prefix apps/web run article:verify`. This builds the site and checks the generated articles. Review the diff before committing. These commands do not deploy.
+
 Articles live in:
 
 ```text
@@ -75,6 +90,7 @@ Create MDX article
 -> upload safe article images to Cloudinary when needed
 -> paste real image URLs with honest alt text, captions, and credit
 -> run lint, typecheck, and build
+-> review the draft and obtain explicit approval to publish
 -> commit and deploy through Vercel
 ```
 
@@ -106,13 +122,6 @@ Ad code is env-gated and inert until a publisher ID is configured:
   visitors before serving personalized ads there.
 - See `apps/web/lib/site/adsense.ts` for details.
 
-### Publishing from a phone
-
-`/admin/new` is a mobile-first form that commits a new MDX article to this repo via
-the GitHub Contents API; Vercel then rebuilds and the post goes live. It is
-create-only and gated by `ADMIN_SECRET`. Required env vars are listed in
-[docs/deployment/env-vars.md](docs/deployment/env-vars.md) and `apps/web/.env.example`.
-
 ## Project Boundaries
 
 GameTechGuides is currently a static production content site. Do not add these
@@ -120,7 +129,7 @@ unless a future task explicitly changes the product scope:
 
 - Backend
 - Database
-- Auth or CMS beyond the single secret-gated `/admin/new` page
+- Auth or CMS
 - Docker infrastructure
 - Analytics
 - Affiliate links

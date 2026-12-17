@@ -10,7 +10,7 @@ export default function NotFound() {
       </p>
       <Link
         href="/articles"
-        className="mt-8 inline-flex rounded-md bg-ink px-4 py-2.5 text-sm font-bold text-white transition hover:bg-circuit"
+        className="mt-8 inline-flex rounded-md bg-midnight px-4 py-2.5 text-sm font-bold text-white transition hover:bg-teal-800"
       >
         Browse articles
       </Link>

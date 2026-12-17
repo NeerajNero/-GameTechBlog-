@@ -1,83 +1,53 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Article } from "@/lib/content/types";
-import { ArticleMeta } from "@/components/blog/article-meta";
-import { TagList } from "@/components/blog/tag-list";
 import { getRenderableImageSrc } from "@/lib/content/images";
+import { formatDate } from "@/lib/utils/date";
 
-export function ArticleCard({
-  article,
-  featured = false
-}: {
+export function ArticleCard({ article, variant = "standard" }: {
   article: Article;
-  featured?: boolean;
+  variant?: "standard" | "lead" | "support";
 }) {
-  const coverImage = getRenderableImageSrc(article.coverImage);
-  const quickTake = article.quickTake?.trim();
+  const cover = getRenderableImageSrc(article.coverImage);
+  const lead = variant === "lead";
+  const overlay = variant !== "standard";
+  const photo = cover && (
+    <Image
+      src={cover}
+      alt={article.coverImageAlt ?? ""}
+      fill
+      priority={lead}
+      sizes={lead ? "(min-width: 1024px) 720px, 100vw" : "(min-width: 768px) 380px, 100vw"}
+      className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
+    />
+  );
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-lg border border-slate-200 bg-white shadow-soft transition hover:-translate-y-0.5 hover:border-circuit/40">
-      <Link href={`/articles/${article.slug}`} className="flex h-full flex-col">
-        {coverImage ? (
-          <div className="relative min-h-36 overflow-hidden bg-ink text-white">
-            <Image
-              src={coverImage}
-              alt={article.coverImageAlt ?? article.title}
-              fill
-              sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-              className="object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/25 to-transparent" />
-            <div className="relative flex min-h-36 items-end p-5">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-wide text-white/80">
-                  {article.category}
-                </p>
-                {featured ? (
-                  <p className="mt-1 inline-flex rounded-md bg-white/15 px-2 py-1 text-xs font-bold">
-                    Featured
-                  </p>
-                ) : null}
-              </div>
-            </div>
+    <article className={overlay ? "flex" : ""}>
+      <Link href={`/articles/${article.slug}`} className={overlay
+        ? `group relative isolate flex w-full flex-col justify-end overflow-hidden rounded-2xl bg-midnight text-white ${lead ? "min-h-[24rem] p-6 sm:p-9 lg:min-h-[30rem]" : "min-h-56 p-5"}`
+        : "group block"}>
+        {overlay ? (
+          <>
+            {photo}
+            <div className="absolute inset-0 story-shade" />
+          </>
+        ) : cover && (
+          <div className="relative mb-4 aspect-video overflow-hidden rounded-xl bg-midnight">{photo}</div>
+        )}
+        <div className="relative">
+          <div className={`flex flex-wrap items-center gap-2 text-xs font-extrabold ${overlay ? "text-white" : "text-slate-600"}`}>
+            <span className={`uppercase tracking-wider ${overlay ? "rounded bg-teal-200 px-2 py-1 text-teal-950" : "text-circuit"}`}>{article.category}</span>
+            <span aria-hidden="true">&middot;</span>
+            {article.readingTime}
           </div>
-        ) : null}
-        <div className="flex flex-1 flex-col gap-4 p-5">
-          {coverImage ? null : (
-            <div className="flex flex-wrap items-center gap-2 border-l-4 border-circuit pl-3">
-              <p className="text-xs font-black uppercase tracking-wide text-circuit">
-                {article.category}
-              </p>
-              {featured ? (
-                <p className="inline-flex rounded-md bg-ink px-2 py-0.5 text-xs font-bold text-white">
-                  Featured
-                </p>
-              ) : null}
-            </div>
-          )}
-          <div className="space-y-2">
-            <h2
-              className={`font-black leading-tight text-ink group-hover:text-circuit ${
-                coverImage ? "text-xl" : "text-2xl"
-              }`}
-            >
-              {article.title}
-            </h2>
-            <p className="text-sm leading-6 text-slate-600">{article.description}</p>
-            {!coverImage && quickTake && quickTake !== article.description ? (
-              <p className="line-clamp-3 border-t border-slate-100 pt-2 text-sm italic leading-6 text-slate-500">
-                {quickTake}
-              </p>
-            ) : null}
-          </div>
-          <ArticleMeta
-            author={article.author}
-            publishedAt={article.publishedAt}
-            updatedAt={article.updatedAt}
-            readingTime={article.readingTime}
-          />
-          <TagList tags={article.tags} />
-          <p className="mt-auto text-sm font-bold text-circuit group-hover:text-ink">Read guide</p>
+          <h2 className={`mt-2 text-balance font-black leading-tight tracking-tight ${lead ? "text-[1.75rem] sm:text-[2.55rem] sm:leading-[1.12]" : "text-xl"} ${overlay ? "group-hover:underline decoration-2 underline-offset-4" : "text-ink group-hover:text-circuit"}`}>
+            {article.title}
+          </h2>
+          {!overlay && <>
+            <p className="mt-2 line-clamp-3 text-sm leading-6 text-slate-600">{article.description}</p>
+            <time className="mt-3 block text-xs font-semibold text-slate-500" dateTime={article.publishedAt}>{formatDate(article.publishedAt)}</time>
+          </>}
         </div>
       </Link>
     </article>

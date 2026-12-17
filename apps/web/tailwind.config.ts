@@ -9,11 +9,22 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#111827",
-        paper: "#f8fafc",
-        circuit: "#0f766e",
-        pulse: "#dc2626",
-        steel: "#334155"
+        midnight: "#111c30",
+        ink: "rgb(var(--ink) / <alpha-value>)",
+        paper: "rgb(var(--paper) / <alpha-value>)",
+        surface: "rgb(var(--surface) / <alpha-value>)",
+        circuit: "rgb(var(--accent) / <alpha-value>)",
+        highlight: "var(--highlight)",
+        pulse: "var(--pulse)",
+        slate: {
+          50: "rgb(var(--paper) / <alpha-value>)",
+          100: "var(--soft)",
+          200: "var(--line)",
+          300: "var(--rule)",
+          500: "var(--muted)",
+          600: "var(--secondary)",
+          700: "var(--body)"
+        }
       },
       fontFamily: {
         sans: ["var(--font-sans)", "Inter", "system-ui", "sans-serif"]

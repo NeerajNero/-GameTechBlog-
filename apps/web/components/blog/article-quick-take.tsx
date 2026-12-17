@@ -24,9 +24,9 @@ export function ArticleQuickTake({
   }
 
   return (
-    <aside className="my-8 rounded-xl border border-circuit/20 bg-white p-5 shadow-soft ring-1 ring-circuit/5">
+    <aside className="my-8 rounded-xl border border-circuit/20 bg-surface p-5 shadow-soft ring-1 ring-circuit/5">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
-        <p className="shrink-0 rounded-md bg-circuit px-3 py-1.5 text-xs font-black uppercase tracking-wide text-white">
+        <p className="shrink-0 rounded-md bg-teal-800 px-3 py-1.5 text-xs font-black uppercase tracking-wide text-white">
           {title}
         </p>
         <div className="min-w-0 space-y-3 text-base font-semibold leading-7 text-ink">

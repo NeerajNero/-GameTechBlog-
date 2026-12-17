@@ -15,17 +15,14 @@ const footerLinks = [
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-slate-200 bg-white">
+    <footer className="border-t border-slate-200 bg-surface">
       <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 text-sm text-slate-600 sm:px-6 lg:px-8">
-        <p className="font-semibold text-ink">{siteConfig.name}</p>
-        <p>
-          Practical gaming and tech notes for PC players, console owners, streamers,
-          and hardware buyers.
-        </p>
-        <p className="text-xs text-slate-500">
-          GameTechGuides publishes practical gaming guides, setup notes, hardware
-          explainers, and player-focused opinion articles.
-        </p>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="font-semibold text-ink">{siteConfig.name}</p>
+          <a href={siteConfig.portfolioUrl} className="font-bold text-circuit hover:underline">
+            Neeraj’s engineering and gaming portfolio ↗
+          </a>
+        </div>
         <nav className="flex flex-wrap gap-x-4 gap-y-2 pt-2" aria-label="Footer links">
           {footerLinks.map((link) => (
             <Link key={link.href} href={link.href} className="font-semibold hover:text-circuit">

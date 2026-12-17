@@ -19,9 +19,9 @@ export function ArticleImage({ src, alt, caption, credit, orientation = "landsca
   const isPortrait = orientation === "portrait";
 
   return (
-    <figure className="my-10 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-soft ring-1 ring-white">
+    <figure className="my-10 overflow-hidden rounded-xl border border-slate-200 bg-surface shadow-soft ring-1 ring-surface">
       {isPortrait ? (
-        <div className="flex justify-center bg-ink px-6 py-6">
+        <div className="flex justify-center bg-midnight px-6 py-6">
           <div className="relative w-full max-w-xs aspect-[3/4]">
             <Image
               src={imageSrc}
@@ -33,7 +33,7 @@ export function ArticleImage({ src, alt, caption, credit, orientation = "landsca
           </div>
         </div>
       ) : (
-        <div className="relative aspect-[16/9] bg-ink">
+        <div className="relative aspect-[16/9] bg-midnight">
           <Image
             src={imageSrc}
             alt={alt}

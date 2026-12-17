@@ -57,6 +57,7 @@ export function createPersonJsonLd(): JsonRecord {
     "@context": "https://schema.org",
     "@type": "Person",
     name: siteConfig.author,
+    sameAs: [siteConfig.portfolioUrl],
     url: absoluteUrl("/about")
   });
 }
@@ -73,7 +74,8 @@ export function createArticleJsonLd(article: Article): JsonRecord {
     dateModified: article.updatedAt,
     author: {
       "@type": "Person",
-      name: article.author
+      name: article.author,
+      ...(article.author === siteConfig.author ? { url: siteConfig.portfolioUrl } : {})
     },
     publisher: {
       "@type": "Organization",

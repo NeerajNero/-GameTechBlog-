@@ -6,6 +6,7 @@ export const siteConfig = {
     "Practical gaming and tech guides for PC, console, streaming, and hardware decisions.",
   url: siteUrl,
   author: "Neeraj Kumar Sharma",
+  portfolioUrl: "https://neerajnero.com",
   authorType: "Person",
   logoWide: "/brand/logo-wide.png",
   logoIcon: "/brand/logo-icon.png",

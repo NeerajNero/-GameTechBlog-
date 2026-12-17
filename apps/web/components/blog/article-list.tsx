@@ -4,16 +4,16 @@ import { ArticleCard } from "@/components/blog/article-card";
 export function ArticleList({ articles }: { articles: Article[] }) {
   if (articles.length === 0) {
     return (
-      <div className="rounded-lg border border-dashed border-slate-300 bg-white p-8 text-center text-slate-600">
+      <div className="rounded-lg border border-dashed border-slate-300 bg-surface p-8 text-center text-slate-600">
         No published articles yet.
       </div>
     );
   }
 
   return (
-    <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+    <div className="grid gap-x-6 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
       {articles.map((article) => (
-        <ArticleCard key={article.slug} article={article} featured={article.featured} />
+        <ArticleCard key={article.slug} article={article} />
       ))}
     </div>
   );

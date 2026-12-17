@@ -16,7 +16,7 @@ export function TaxonomyCard({
   return (
     <Link
       href={href}
-      className="group rounded-lg border border-slate-200 bg-white p-5 shadow-soft transition hover:-translate-y-0.5 hover:border-circuit/40"
+      className="group rounded-lg border border-slate-200 bg-surface p-5 shadow-soft transition hover:-translate-y-0.5 hover:border-circuit/40"
     >
       <div className="flex items-start justify-between gap-4">
         <div className="space-y-2">

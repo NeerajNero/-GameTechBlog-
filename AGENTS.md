@@ -1,5 +1,13 @@
 # Agent Index
 
+## Article requests in chat
+
+When Neeraj supplies a blog topic or asks for a post, follow the tracked
+[publish-article skill](claude-setup/skills/publish-article/SKILL.md).
+Interview him first. Prepare an illustrated MDX draft and SEO for review.
+Keep `draft: true` until he explicitly approves publishing the reviewed version.
+Keep interview notes and unapproved material out of commits, uploads and deployments.
+
 This repo is the GameTechGuides production content site (live at https://gametechguides.com): Next.js App Router + Tailwind + local MDX articles under `apps/web/`. There is no backend, database, Docker, SDK, or mobile target — see README "Project Boundaries". Start with [START_HERE.md](START_HERE.md) and [FLOW_README.md](FLOW_README.md).
 
 ## Wired for Claude Code (`.claude/`)

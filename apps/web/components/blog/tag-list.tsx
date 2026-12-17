@@ -12,7 +12,7 @@ export function TagList({
       {tags.map((tag) => {
         const href = getHref?.(tag);
         const className =
-          "rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-600";
+          "rounded-md border border-slate-200 bg-surface px-2.5 py-1 text-xs font-semibold text-slate-600";
 
         return (
           <li key={tag}>

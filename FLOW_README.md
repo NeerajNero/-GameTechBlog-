@@ -143,7 +143,7 @@ templates/social-snippets.md
 ## Article Workflow
 
 ```text
-idea -> article brief -> MDX draft -> SEO check -> image check -> commit -> push -> Vercel deploys
+topic -> interview -> illustrated MDX draft -> SEO check -> local review -> revisions -> explicit publication approval -> verification -> release
 ```
 
 ## Claude Code Wiring

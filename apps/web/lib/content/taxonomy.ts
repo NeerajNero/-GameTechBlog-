@@ -152,7 +152,7 @@ export function getRelatedArticles(article: Article, limit = 3): Article[] {
 
       return {
         article: candidate,
-        score: sameCategory + matchingTags
+        score: sameCategory + matchingTags + (article.content.includes(`(/articles/${candidate.slug})`) ? 4 : 0)
       };
     })
     .filter((candidate) => candidate.score > 0)

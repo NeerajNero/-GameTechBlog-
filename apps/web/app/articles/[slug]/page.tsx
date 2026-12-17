@@ -1,3 +1,6 @@
+import { TagList } from "@/components/blog/tag-list";
+import { getRenderableImageSrc } from "@/lib/content/images";
+import { siteConfig } from "@/lib/site/config";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArticleHeader } from "@/components/blog/article-header";
@@ -43,7 +46,23 @@ export default function ArticlePage({ params }: ArticlePageProps) {
     notFound();
   }
 
+  const sections = article.content.split(/^```/m)
+    .filter((_, index) => index % 2 === 0)
+    .flatMap(block => block.split("\n"))
+    .filter(line => line.startsWith("## "))
+    .map(line => line.slice(3).trim())
+    .filter(title => !/[*_[<]/.test(title) && slugify(title));
+  const contents = (
+    <nav aria-label="Article sections" className="mt-3 grid gap-2 text-sm leading-6 text-slate-700">
+      {sections.map(title => (
+        <a key={title} href={`#${slugify(title)}`} className="hover:text-circuit hover:underline">
+          {title}
+        </a>
+      ))}
+    </nav>
+  );
   const relatedArticles = getRelatedArticles(article);
+  const cover = getRenderableImageSrc(article.coverImage);
   const categoryHref = `/categories/${slugify(article.category)}`;
   const hasInlineQuickTake = article.content.includes("<ArticleQuickTake");
 
@@ -57,9 +76,9 @@ export default function ArticlePage({ params }: ArticlePageProps) {
           { name: article.title, path: `/articles/${article.slug}` }
         ])}
       />
-      <div className="border-b border-slate-200 bg-[radial-gradient(circle_at_top_left,rgba(15,118,110,0.16),transparent_34%),linear-gradient(180deg,#ffffff,#f8fafc)]">
-        <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
-          <nav className="mb-8 flex flex-wrap gap-3 text-sm font-bold" aria-label="Article links">
+      <div className="border-b border-slate-200 article-intro">
+        <div className="mx-auto max-w-5xl px-4 py-5 sm:px-6 sm:py-8 lg:px-8">
+          <nav className="mb-4 flex flex-wrap gap-3 text-sm font-bold" aria-label="Article links">
             <Link href="/articles" className="text-circuit transition hover:text-ink">
               Articles
             </Link>
@@ -70,34 +89,53 @@ export default function ArticlePage({ params }: ArticlePageProps) {
               {article.category}
             </Link>
           </nav>
+          {article.draft && (
+            <details className="mb-5 rounded-xl border border-circuit/40 bg-surface p-4 text-sm text-ink">
+              <summary className="cursor-pointer font-bold text-circuit">
+                Local draft preview &middot; Review SEO and cover
+              </summary>
+              <div className="mt-4 max-w-2xl space-y-2 break-words">
+                <p className="text-slate-600">/articles/{article.slug}</p>
+                <p className="text-lg font-bold">{article.seoTitle} | {siteConfig.name}</p>
+                <p>{article.seoDescription}</p>
+                <p className="border-t pt-3">
+                  <strong>Cover image </strong>
+                  {cover ? article.coverImageAlt : article.coverImage ? "Image unavailable" : "No cover selected"}
+                </p>
+                {article.coverImageCredit && <p>Credit &middot; {article.coverImageCredit}</p>}
+                <p>This draft is hidden from listings. Send feedback or publication approval in chat.</p>
+              </div>
+            </details>
+          )}
           <ArticleHeader article={article} />
         </div>
       </div>
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[minmax(0,1fr)_18rem] lg:px-8">
         <div className="min-w-0">
+          {sections.length > 0 && (
+            <details className="mb-5 rounded-xl border bg-surface p-4 lg:hidden">
+              <summary className="cursor-pointer font-bold">In this article</summary>
+              {contents}
+            </details>
+          )}
           {hasInlineQuickTake ? null : <ArticleQuickTake article={article} />}
           <div className="mx-auto mt-8 max-w-3xl">
             <MdxContent source={article.content} />
-          </div>
-        </div>
-        <aside className="hidden lg:block lg:pt-1">
-          <div className="sticky top-6 rounded-xl border border-slate-200 bg-white p-5 shadow-soft">
-            <p className="text-xs font-black uppercase tracking-wide text-slate-400">
-              In this article
-            </p>
-            <div className="mt-4 space-y-3 text-sm leading-6 text-slate-600">
-              <p>{article.description}</p>
-              <Link
-                href={categoryHref}
-                className="inline-flex font-bold text-circuit transition hover:text-ink"
-              >
-                More in {article.category}
-              </Link>
+            <div className="mt-10 border-t pt-5">
+              <TagList tags={article.tags} getHref={(tag) => `/tags/${slugify(tag)}`} />
             </div>
           </div>
-        </aside>
+        </div>
+        {sections.length > 0 && (
+          <aside className="hidden lg:block">
+            <div className="sticky top-6 max-h-[85vh] overflow-y-auto rounded-xl border bg-surface p-5">
+              <p className="text-xs font-black uppercase tracking-wide text-circuit">In this article</p>
+              {contents}
+            </div>
+          </aside>
+        )}
       </div>
-      <div className="border-t border-slate-200 bg-white/70">
+      <div className="border-t border-slate-200 bg-surface/70">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
           <RelatedArticles articles={relatedArticles} />
         </div>
