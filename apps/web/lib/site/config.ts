@@ -7,6 +7,7 @@ export const siteConfig = {
   url: siteUrl,
   author: "Neeraj Sharma",
   portfolioUrl: "https://neerajnero.com",
+  youtubeUrl: "https://www.youtube.com/@GameTechGuidess",
   authorType: "Person",
   logoWide: "/brand/logo-wide.png",
   logoIcon: "/brand/logo-icon.png",

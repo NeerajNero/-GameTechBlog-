@@ -29,6 +29,9 @@ export function SiteFooter() {
               {link.label}
             </Link>
           ))}
+          <a href={siteConfig.youtubeUrl} className="font-semibold hover:text-circuit">
+            YouTube
+          </a>
         </nav>
       </div>
     </footer>
