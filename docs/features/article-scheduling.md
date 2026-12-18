@@ -35,19 +35,34 @@ Report the article, date, time, proposed URL and whether the change is local, qu
    Get-Content -Raw -LiteralPath (Join-Path (git rev-parse --absolute-git-dir) 'gtg-schedule.key') | gh secret set ARTICLE_SCHEDULE_KEY
    ```
 4. Land the workflow on main. Confirm main is still the default and Vercel production branch, that Actions can push the release commit under branch protection, and that Vercel accepts the bot identity. Keep ARTICLE_SCHEDULER_ENABLED unset during rehearsal. Test a due synthetic entry in an isolated repository and Vercel test project. Manual dispatch with publish unchecked validates due entries without pushing. An empty queue exercises only the clock check. Public Actions logs can show due slugs and build errors.
-5. After a successful rehearsal and authorization for production activation, set repository variable ARTICLE_SCHEDULER_ENABLED to true. Scheduled runs check at minutes 05, 20, 35 and 50 UTC each hour. Allow for queue and build delays. Manual dispatch also needs publish checked to push. Disable the variable and stop in-flight runs to pause.
+5. After a successful rehearsal and authorization for production activation, set repository variable ARTICLE_SCHEDULER_ENABLED to true. Article clock requests scheduled runs at minutes 06, 21, 36 and 51 UTC each hour. GitHub can delay or drop scheduled events. Manual dispatch of Scheduled articles also needs publish checked to push. Disable the variable and stop in-flight runs to pause.
 
 ## Queue push fallback
 
-A change under scheduled-articles on main starts a second check for up to four distinct
-release times in the next hour. It uses a GitHub-hosted runner per slot for up to
-60 minutes. Waiting jobs have no repository permissions. The publisher checks the
+A queue JSON change on main arms independent checks for the first four distinct
+release times within seven days. Overdue entries share one immediate check.
+Confirm the intended UTC timestamp in the slots summary and verify that the
+corresponding job is waiting or has succeeded before reporting backup coverage.
+Each push computes a fresh set of slots. A release pushed by the Actions token
+does not automatically arm another set.
+
+The repository has dedicated GitHub environments named article-delay-N where
+N is the configured wait timer in minutes. For another repository, provision
+1, 60, 120, 180, 240, 300, 360, 720, 1080, 1440, 2880, 4320, 5760, 7200,
+8640 and 10080 before enabling the fallback. Do not add secrets or reviewers.
+The jobs wait in sequence for days, six-hour blocks and hours, then use a
+hosted runner for the remaining time, at most 60 minutes. Missing timers
+can cause the final wait to fail its duration check. Waiting jobs have no
+repository permissions. The publisher checks the
 latest main branch after waiting, so a cancelled or moved article stays out of the
 release. The timer and fallback share the same publication lock. Stop in-flight
 jobs as well as disabling the variable for an emergency pause.
 
-For articles scheduled further ahead, check the scheduled event history before
-relying on the timer. The fallback only looks ahead when the queue changes.
+For later slots or those outside the first four, verify Article clock has
+recent schedule events. If cron is unhealthy, flag uncovered slots and
+arrange a follow-up within the window. The fallback only looks ahead on push.
+An empty-queue installation push exercises the one-minute timer and clock
+check with no draft. Check the event type separately to verify cron.
 Manual dispatch of Article queue fallback lists slots only. To release overdue
 entries, use Scheduled articles with publish enabled after checking the queue.
 

@@ -31,5 +31,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   if (process.argv.includes("--probe") && !entries.length) {
     times.push(new Date(now + 75000).toISOString());
   }
-  console.log(JSON.stringify(upcoming(times, now)));
+  const slots = upcoming(times, now);
+  const distinct = new Set(times.map(time => Math.max(now, Date.parse(time))));
+  const uncovered = distinct.size - slots.length;
+  if (uncovered > 0) {
+    console.error(`::warning::${uncovered} release slot(s) outside backup coverage. Check Article clock or arrange a follow-up.`);
+  }
+  console.log(JSON.stringify(slots));
 }

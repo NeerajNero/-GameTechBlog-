@@ -51,6 +51,6 @@ jobs:
           NODE
       - run: |
           cd apps/web
-          node --test scripts/check-release.test.mjs scripts/schedule.test.mjs
+          node --test scripts/check-release.test.mjs scripts/schedule.test.mjs scripts/release-slots.test.mjs
           pnpm run article:verify
           node scripts/check-seo.mjs
