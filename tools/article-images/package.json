@@ -1,0 +1,12 @@
+{
+  "name": "gtg-article-images",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test images.test.mjs"
+  },
+  "dependencies": {
+    "cloudinary": "2.12.0",
+    "sharp": "0.35.6"
+  }
+}

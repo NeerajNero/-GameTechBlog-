@@ -34,6 +34,14 @@ Create a local draft with `npm.cmd --prefix apps/web run article:new -- "Title" 
 7. **SEO pass**: run `templates/article-seo-checklist.md` — unique seoTitle (≤60 chars ideal), seoDescription (~150 chars), internal links to 1–3 related articles, honest description.
 8. **Review in chat** — Run `npm.cmd --prefix apps/web run article:preview` and inspect the draft at `/articles/<slug>` on the local server. Production builds skip draft bodies. Check desktop and mobile, links, images, headings, tables and the SEO panel. Share an accessible local preview, the MDX file, proposed URL, SEO title and description, image credits, sources and outstanding questions. Ask for edits or explicit permission to publish this version. Stop here. Revise and show the updated preview after changes. Neither silence nor a request for edits authorizes publication.
 
+## Local image inbox
+
+Use the [local image workflow](../../../docs/image-handling.md#local-inbox-on-windows)
+when Neeraj provides a folder or drops photos into the inbox. Inspect and select
+the originals, prepare copies, write captions, alt text and credits, and show the
+local preview. Upload only the approved selection. Verify the resulting URLs
+before scheduling. Never ask for a Cloudinary secret in chat.
+
 ## Scheduled publication
 
 When Neeraj explicitly approves scheduling the reviewed version, follow

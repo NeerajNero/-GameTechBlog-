@@ -3,6 +3,7 @@ node_modules/
 .pnpm-store/
 
 # Next.js
+apps/web/public/images/article-preview/
 .next/
 out/
 

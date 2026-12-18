@@ -4,8 +4,23 @@
 
 - Site assets stay in the repository.
 - Article/media assets use Cloudinary delivery URLs when real images are available.
-- Uploads are manual through the Cloudinary dashboard.
-- There is no upload admin, upload API, backend, CMS, signed upload flow, or Cloudinary SDK in the current production site.
+- Use the local inbox below or upload manually through the Cloudinary dashboard.
+- The local tool is separate from the site. Keep credentials off GitHub, Vercel and the browser.
+
+## Local inbox on Windows
+
+Run `npm.cmd --prefix tools/article-images ci --ignore-scripts` on a fresh checkout. Open
+`tools/article-images/setup.cmd` once and enter the API key and secret for dmnkwzic2.
+Setup checks Cloudinary authentication before saving the pair encrypted for the current
+Windows user in LocalAppData/GameTechGuides/cloudinary.xml. Never request keys in chat.
+Run the setup again to replace them. The check requires permission to ping the Admin API. Uploads also require create permission in gaming-tech-blog/articles.
+
+1. Place originals under `E:\my-blog\ArticleImages\inbox\<slug>`. Inspect ownership, private details and image quality with Neeraj. Use JPG, PNG, WebP or AVIF stills. Nothing uploads automatically on drop.
+2. From the repo root run `node tools/article-images/images.mjs list <slug>` to create or list the folder. Run `node tools/article-images/images.mjs prepare <slug> "filename.jpg" <label>` per selected image. Use a descriptive lowercase hyphenated label. Originals stay intact. Processed WebP copies stay under ArticleImages/processed and the Git-ignored local preview folder.
+3. Use the returned path in coverImage or a literal ArticleImage src. Write accurate alt text, captions and credits in the draft. Run the local preview. Never deploy the local public directory with preview files. Use a clean Git checkout for deployment.
+4. Run `node tools/article-images/images.mjs review <slug>`. Show the exact images and draft to Neeraj. Obtain explicit upload approval. Cloudinary delivery URLs may be public before the article goes live.
+5. From PowerShell run `powershell.exe -NoProfile -File tools/article-images/cloudinary.ps1 upload <slug> <approval-hash>` using the reviewed hash. For approval of only one photo, append its exact prepared filename as the last argument. Changes require another review. Only the referenced prepared images are sent. Matching WebP bytes reuse a cached URL within the article. Asset IDs use the article slug and content hash with overwrite disabled.
+6. Check the resulting Cloudinary links, cover, inline images and credits in preview. The draft remains unpublished. Follow the normal article approval and scheduling flow. If a batch fails, completed uploads may already exist remotely. Resolve the failure and retry the same review if unchanged.
 
 ## Cloudinary Folder Convention
 
