@@ -1,0 +1,16 @@
+name: Article clock
+on:
+  schedule:
+    - cron: '6,21,36,51 * * * *'
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    if: vars.ARTICLE_SCHEDULER_ENABLED == 'true'
+    uses: ./.github/workflows/scheduled-articles.yml
+    with:
+      wait_until: 0
+    secrets:
+      ARTICLE_SCHEDULE_KEY: ${{ secrets.ARTICLE_SCHEDULE_KEY }}
