@@ -1,7 +1,7 @@
 ---
 title: "How I Turned an Old Laptop Into a Private Home Server Running Jellyfin, Immich, and Vaultwarden"
 slug: "how-i-turned-an-old-laptop-into-a-private-home-server"
-description: "I converted an old Intel i3 laptop into a 24/7 home server running Docker, Tailscale, Jellyfin, Immich, Navidrome, and Vaultwarden — without exposing a single public port."
+description: "How I use an old laptop for music, photos, streaming and passwords over home Wi-Fi and Tailscale."
 category: "Tech Projects"
 tags:
   - Home Server
@@ -16,21 +16,21 @@ tags:
   - Linux
 author: "Neeraj Sharma"
 publishedAt: "2026-08-18"
-updatedAt: "2026-08-18"
+updatedAt: "2026-12-18"
 coverImage: "https://res.cloudinary.com/dmnkwzic2/image/upload/v1787076154/home-lab-server-latest_gopoaw.jpg"
 coverImageAlt: "AI-generated illustration of a private home lab server setup with networking and containerized services"
 coverImageCredit: "AI-generated illustration"
 featured: false
 draft: false
 seoTitle: "How I Built a Private Home Server With Jellyfin, Immich, and Vaultwarden"
-seoDescription: "I turned an old Intel i3 laptop into a self-hosted home server running Docker, Tailscale, Jellyfin, Immich, Navidrome, and Vaultwarden — with zero public ports exposed."
+seoDescription: "I run Jellyfin, Immich, Navidrome and Vaultwarden on an old Intel i3 laptop. Here’s how I access them at home and remotely behind CGNAT."
 ---
 
 I had an old laptop doing nothing. An Intel i3-5005U, 8GB of RAM, a 1TB hard drive. Not fast enough to game on, not new enough to feel useful day-to-day. Most people would sell it or forget it in a drawer.
 
 I turned it into a home server instead.
 
-Not a file server. Not a simple NAS. A proper private cloud node — running containerized services, accessible from anywhere in the world over an encrypted mesh network, with no public ports, no DNS entries, and nothing visible to the internet at all.
+At home I can open Jellyfin over Wi-Fi. Away from home I can reach the same server through Tailscale. That also works for my photos in Immich, my music in Navidrome and my passwords in Vaultwarden.
 
 This is the story of how I built it, what problem I was solving, and what I actually learned along the way.
 
@@ -40,7 +40,7 @@ This is the story of how I built it, what problem I was solving, and what I actu
 - Solved the CGNAT problem using Tailscale's WireGuard-based mesh VPN.
 - Running Jellyfin, Immich, Navidrome, and Vaultwarden inside Docker containers.
 - Expanded storage from 100GB to ~914GB using LVM — without reinstalling anything.
-- Zero public ports exposed. Access is identity-based, not network-based.
+- Direct access on my home network and remote access through Tailscale, without router port forwarding.
 
 </ArticleQuickTake>
 
@@ -74,7 +74,7 @@ The lid is closed permanently. Suspend and hibernate are masked out via systemd 
 
 Here is where most home server guides hit a dead end for a lot of people: port forwarding.
 
-My ISP uses Carrier Grade NAT. That means I do not have a real public IP. I share one with dozens or hundreds of other customers at the ISP level. Traditional port forwarding simply does not work. I cannot expose a port, cannot set up a DNS record pointing at my home, cannot follow the standard reverse-proxy-on-the-edge setup.
+My ISP uses carrier-grade NAT (CGNAT). I share a public IPv4 address with other customers, so a forwarding rule on my own router alone would not give me a reliable inbound IPv4 path to the laptop.
 
 <ArticlePullQuote cite="On the CGNAT problem">
   I did not try to fight the ISP constraint. I redesigned the access model entirely.
@@ -84,47 +84,23 @@ Instead of public exposure, I went with a mesh VPN overlay using Tailscale.
 
 ## Tailscale: the networking decision that changed everything
 
-Tailscale builds a private WireGuard-based mesh network across all your authenticated devices. Every device gets a private IP in the `100.x.x.x` range. Every connection between them is encrypted end-to-end. There is no central server relaying your traffic — it is peer-to-peer, and it handles NAT traversal automatically, even over mobile data.
+I joined the server, my phone and my laptop to the same private Tailscale network. MagicDNS lets me use names instead of memorizing addresses. The part that mattered most to me was being able to reach my services from outside the house without forwarding their ports on my router.
 
-The server joins the Tailscale network. My phone joins. My laptop joins. All of them can now reach each other directly over encrypted tunnels, regardless of where they physically are.
+<ArticleReadMore title="How the traffic reaches the laptop">
 
-<ArticleReadMore title="How the traffic actually flows">
+| Where I am | How I reach the services |
+| --- | --- |
+| At home | Phone on home Wi-Fi → local network → laptop on Ethernet |
+| Away from home | Phone running Tailscale → encrypted connection → laptop running Tailscale |
 
-When I am at home on the local network:
-
-```
-Client → 192.168.0.51 → Docker → Service
-```
-
-Direct LAN access. Fast, zero overhead.
-
-When I am anywhere else in the world — mobile data, a coffee shop, a different city:
-
-```
-Client
-  │
-  ▼
-WireGuard Encrypted Tunnel
-  │
-  ▼
-Tailscale Mesh (100.x.x.x)
-  │
-  ▼
-Ubuntu Server → Docker → Service
-```
-
-The server never sees the public internet. The client never needs to know the server's real network location. The only thing that grants access is authenticated membership in the Tailscale network — identity-based access, not network-location-based access.
-
-MagicDNS handles hostname resolution automatically, so I can reach services by name instead of memorizing IPs. It all just works.
+[Tailscale can use several connection types](https://tailscale.com/docs/reference/connection-types). It tries to establish a direct connection and can carry encrypted traffic through a relay when a direct path is unavailable. I wouldn’t assume that every remote session takes the same route.
 
 </ArticleReadMore>
-
-The result is that the server has no public-facing ports. No reverse proxy exposed to the internet. No DNS record anyone could look up. No attack surface for automated scanners, brute-force attempts, or probing. If you are not authenticated into the Tailscale network, the server does not exist from your perspective.
 
 <ArticleImage
   src="https://res.cloudinary.com/dmnkwzic2/image/upload/v1787076236/home-lab-router-setup_x9tfsq.jpg"
   alt="Home lab router and networking setup"
-  caption="The router side of the setup — where nothing is forwarded and nothing is exposed. All access goes through Tailscale."
+  caption="An illustration of the network setup. I use the LAN at home and Tailscale for remote access."
   credit="AI-generated illustration"
 />
 
@@ -180,7 +156,7 @@ Running a server on a laptop creates one problem most guides skip: the battery.
 
 If the power goes out, a laptop will run on battery for a while — which sounds like a feature. But if the battery drains completely without a safe shutdown, you risk filesystem corruption on the HDD. On a server that holds backups and media, that is a real concern.
 
-<ArticleHighlight>I wrote a battery-aware shutdown script that monitors charge level and triggers a graceful service shutdown before the battery runs critically low. Clean shutdown, every time, even during a power cut.</ArticleHighlight>
+<ArticleHighlight>I wrote a battery-aware shutdown script that monitors charge level and triggers a graceful service shutdown before the battery runs critically low. The aim is to shut down safely during longer power cuts.</ArticleHighlight>
 
 Beyond that: suspend and hibernate are permanently disabled. The server auto-restarts failed services via systemd restart policies. Docker containers are configured to restart unless explicitly stopped. The machine behaves like a server, not a laptop that happens to be running services.
 
@@ -192,25 +168,11 @@ Before building this, I used cloud services without thinking about what they act
 
 After spending real time managing services, monitoring resource usage, dealing with disk space, watching containers crash and restart, debugging why Immich was using three times more RAM than expected — the abstractions went away. These are all just computers running software, with the same constraints that my laptop has. Someone is managing that. Now I do it for myself.
 
-<ArticleReadMore title="The security design in plain terms">
+<ArticleReadMore title="What stays private">
 
-The security model for this setup is built around one principle: reduce attack surface first, optimize later.
+I haven’t set up public port forwarding for these apps. On my home network I can still reach them directly, so the devices on that network and the sign-in settings for each service matter too.
 
-**What is not on this server:**
-- No public-facing ports
-- No reverse proxy exposed to the internet
-- No public DNS entries pointing at home
-- No HTTP endpoints reachable without VPN membership
-
-**What is on this server:**
-- A Tailscale node that only accepts connections from authenticated devices
-- Docker containers that bind to local interfaces, not public ones
-- WireGuard-encrypted tunnels for all remote traffic
-- SSH available through Tailscale only
-
-The comparison to traditional setups is stark. A typical self-hosted setup runs a reverse proxy, exposes ports 80 and 443, gets a domain name, handles Let's Encrypt certificates, and hopes the Nginx config is correct. That is a real attack surface that gets scanned constantly.
-
-This setup has none of that. The router has no forwarding rules. The ISP sees no unusual traffic patterns from my IP. Automated scanners find nothing because there is nothing to find.
+Keeping the files on my laptop gives me control over where they live. It also puts me in charge of recovery if that drive fails. Automated offsite backups and restore tests are still on my to-do list.
 
 </ArticleReadMore>
 

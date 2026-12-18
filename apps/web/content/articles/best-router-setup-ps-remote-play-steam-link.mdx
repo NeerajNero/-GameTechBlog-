@@ -10,10 +10,10 @@ tags:
   - Home network
 author: "Neeraj Sharma"
 publishedAt: "2026-05-19"
-updatedAt: "2026-08-18"
+updatedAt: "2026-12-18"
 coverImage: "https://res.cloudinary.com/dmnkwzic2/image/upload/v1779161137/ps-remote-play_thi7y5.jpg"
-coverImageAlt: "A PS Remote Play setup used for game streaming"
-coverImageCredit: "Image by site owner"
+coverImageAlt: "Hands holding a DualSense controller in front of a tablet displaying the Remote Play icon"
+coverImageCredit: "Image by Neeraj Sharma"
 featured: true
 draft: false
 seoTitle: "Best Router Setup for PS Remote Play and Steam Link"
@@ -26,19 +26,13 @@ Use this setup as a practical starting point.
 
 ## Understand what remote play actually needs
 
-When you stream inside your own house, the video never touches your internet plan. PS Remote Play and Steam Link send frames from the host device to the client device across your local network, so what matters is the quality of the path between those two devices, not the number on a speed test.
+For an in-home session using a local connection, the path between the host and the screen matters. A broadband speed test won’t tell you whether Wi-Fi is dropping frames in the bedroom.
 
-Rough bitrate expectations for the stream itself:
+[Sony’s Remote Play troubleshooting guide](https://www.playstation.com/en-us/support/games/ps4-remote-play-connection-troubleshooting/) lists a 5 Mbps minimum and recommends at least 15 Mbps in both directions. Those are connection recommendations for PlayStation. For Steam Link, start with the quality setting you use and compare how it behaves in different rooms.
 
-| Stream quality | Approximate bandwidth |
-| --- | --- |
-| 720p | 5 to 10 Mbps |
-| 1080p | 15 to 30 Mbps |
-| 4K (where supported) | 30 to 40+ Mbps |
+The real enemies are latency spikes, packet loss, and interference. A network that averages 200 Mbps but stutters for 300 ms every few seconds will feel worse than a clean, boring 40 Mbps link.
 
-Almost any modern network can carry those numbers on paper. The real enemies are latency spikes, packet loss, and interference. A network that averages 200 Mbps but stutters for 300 ms every few seconds will feel worse than a clean, boring 40 Mbps link.
-
-That changes only when you stream from outside your home. Then your upload speed at home becomes the ceiling, and on many Indian broadband plans upload is much lower than download. If away-from-home streaming matters to you, check the upload number on your plan, not the headline speed.
+When you stream from outside your home, the upload speed at home can also limit the stream. If away-from-home streaming matters to you, check the upload number on your plan, not the headline speed.
 
 ## Wire the gaming device when possible
 
@@ -85,11 +79,11 @@ If your gaming room is separated by multiple walls, consider moving the router b
 
 You do not need to become a networking expert, but three settings are worth a look in the router admin page:
 
-- **Firmware**: update it. Old firmware is a common cause of random Wi-Fi drops, and most ISP-supplied routers in India ship with old firmware.
+- **Firmware**: check for updates using the router manufacturer’s or ISP’s instructions.
 - **Channel width and channel**: on 5 GHz, 80 MHz width is a good default. If you live in a dense apartment block, letting the router auto-select the channel usually beats a manual guess.
 - **QoS or device priority**: if your router supports it, give the streaming client or the console priority. This helps most when other people share the network in the evening.
 
-Avoid stacking extenders. Every repeater hop adds latency and halves usable bandwidth on cheap hardware. One good router in the right place beats a chain of boosters.
+Avoid stacking extenders. Extra wireless hops can add delay and reduce usable bandwidth, especially when they share a channel. One good router in the right place beats a chain of boosters.
 
 ## Reduce competing traffic during sessions
 

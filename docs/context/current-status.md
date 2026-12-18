@@ -17,6 +17,12 @@ scan-friendly article components, and future article pattern documentation.
 
 ## Completed
 
+- 18 December 2026. Phase 3A revised eight articles at their existing URLs.
+  Updated networking, storage, console and gameplay guidance and corrected
+  image credits. The Elden Ring guide awaits an original or cleared cover.
+  The Vita collection omits an unverified F1 edition. The queue and release
+  workflows are unchanged.
+
 - Project scope clarified as a content-first static site.
 - Backend/database/admin/CMS/auth/payment/user-account work explicitly deferred.
 - Local MDX article storage selected.
