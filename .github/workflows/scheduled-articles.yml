@@ -2,6 +2,14 @@ name: Scheduled articles
 on:
   schedule:
     - cron: '5,20,35,50 * * * *'
+  workflow_call:
+    inputs:
+      wait_until:
+        type: number
+        required: true
+    secrets:
+      ARTICLE_SCHEDULE_KEY:
+        required: true
   workflow_dispatch:
     inputs:
       publish:
@@ -9,26 +17,46 @@ on:
         type: boolean
         default: false
 
-concurrency:
-  group: scheduled-articles
-  cancel-in-progress: false
-
 permissions:
   contents: write
 
 jobs:
+  wait:
+    if: github.event_name == 'push' && github.ref_name == github.event.repository.default_branch && vars.ARTICLE_SCHEDULER_ENABLED == 'true'
+    permissions: {}
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+      - name: Wait for the approved slot without locking the publisher
+        env:
+          WAIT_UNTIL: ${{ inputs.wait_until }}
+        run: |
+          node <<'NODE'
+          const until = Number(process.env.WAIT_UNTIL);
+          const delay = until - Date.now();
+          if (!Number.isSafeInteger(until) || until <= 0 || delay > 3600000) throw Error('Invalid wait');
+          console.log('Checking the latest queue at', new Date(until).toISOString());
+          setTimeout(() => {}, Math.max(0, delay));
+          NODE
   publish:
+    needs: wait
+    concurrency:
+      group: scheduled-articles
+      cancel-in-progress: false
     if: >-
+      !cancelled() &&
+      (github.event_name != 'push' || needs.wait.result == 'success') &&
       github.ref_name == github.event.repository.default_branch &&
       github.ref_type == 'branch' &&
       (github.event_name == 'workflow_dispatch' || vars.ARTICLE_SCHEDULER_ENABLED == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      CAN_PUBLISH: ${{ vars.ARTICLE_SCHEDULER_ENABLED == 'true' && (github.event_name == 'schedule' || inputs.publish) }}
+      CAN_PUBLISH: ${{ vars.ARTICLE_SCHEDULER_ENABLED == 'true' && (github.event_name == 'schedule' || github.event_name == 'push' || inputs.publish) }}
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.repository.default_branch }}
           persist-credentials: false
       - name: Check for due entries before installing dependencies
         id: clock
