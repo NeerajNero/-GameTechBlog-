@@ -35,9 +35,11 @@ Report the article, date, time, proposed URL and whether the change is local, qu
    Get-Content -Raw -LiteralPath (Join-Path (git rev-parse --absolute-git-dir) 'gtg-schedule.key') | gh secret set ARTICLE_SCHEDULE_KEY
    ```
 4. Land the workflow on main. Confirm main is still the default and Vercel production branch, that Actions can push the release commit under branch protection, and that Vercel accepts the bot identity. Keep ARTICLE_SCHEDULER_ENABLED unset during rehearsal. Test a due synthetic entry in an isolated repository and Vercel test project. Manual dispatch with publish unchecked validates due entries without pushing. An empty queue exercises only the clock check. Public Actions logs can show due slugs and build errors.
-5. After a successful rehearsal and authorization for production activation, set repository variable ARTICLE_SCHEDULER_ENABLED to true. Scheduled runs check at minutes 07, 22, 37 and 52 UTC each hour. Allow for queue and build delays. Manual dispatch also needs publish checked to push. Disable the variable and stop in-flight runs to pause.
+5. After a successful rehearsal and authorization for production activation, set repository variable ARTICLE_SCHEDULER_ENABLED to true. Scheduled runs check at minutes 05, 20, 35 and 50 UTC each hour. Allow for queue and build delays. Manual dispatch also needs publish checked to push. Disable the variable and stop in-flight runs to pause.
 
 ## Recovery
+
+- Check the Actions event type. A successful manual dispatch does not prove the timer fired. If a slot passes without a scheduled run, check the remote queue, current main commit, in-flight runs and live site before dispatching the workflow with publish enabled. Never manually re-add a released file.
 
 - Before push, any failure leaves the remote queue intact. Fix the failing entry or checks and run again. A batch fails together. Concurrent updates reject a stale push. Never force push.
 - After push, the release commit is authoritative. If the site check fails, inspect Vercel and redeploy the same commit if needed. Verify the URL, article index, category and sitemap. Do not queue a duplicate.

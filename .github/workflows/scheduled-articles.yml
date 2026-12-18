@@ -1,7 +1,7 @@
 name: Scheduled articles
 on:
   schedule:
-    - cron: '7,22,37,52 * * * *'
+    - cron: '5,20,35,50 * * * *'
   workflow_dispatch:
     inputs:
       publish:
@@ -43,6 +43,9 @@ jobs:
             return time <= Date.now();
           });
           fs.appendFileSync(process.env.GITHUB_OUTPUT, 'due=' + due + '\n');
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+            'Trigger: ' + process.env.GITHUB_EVENT_NAME + ' | Checked ' + new Date().toISOString() +
+            ' | Due entries: ' + (due ? 'yes' : 'none') + '\n');
           NODE
       - uses: pnpm/action-setup@v4
         if: steps.clock.outputs.due == 'true'
