@@ -2,6 +2,10 @@
 
 ## Status
 
+Chat scheduling uses the [encrypted queue](../features/article-scheduling.md).
+The GitHub worker defaults to disabled. Check the repository variable and
+production deployment before confirming automatic publishing.
+
 GameTechGuides is a live production content site at `https://gametechguides.com`.
 The site has published articles, production SEO behavior, Search Console setup,
 sitemap/robots, Cloudinary article image handling, logo/favicon assets,

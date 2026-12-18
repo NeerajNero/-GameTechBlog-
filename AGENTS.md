@@ -14,6 +14,11 @@ Interview him first. Prepare an illustrated MDX draft and SEO for review.
 Keep `draft: true` until he explicitly approves publishing the reviewed version.
 Keep interview notes and unapproved material out of commits, uploads and deployments.
 
+For chat requests to schedule, list, reschedule or cancel articles, follow
+[article scheduling](docs/features/article-scheduling.md). Use IST by default.
+Only queue an explicitly approved version. Distinguish local changes from a
+confirmed remote schedule and a verified live release.
+
 This repo is the GameTechGuides production content site (live at https://gametechguides.com): Next.js App Router + Tailwind + local MDX articles under `apps/web/`. There is no backend, database, Docker, SDK, or mobile target — see README "Project Boundaries". Start with [START_HERE.md](START_HERE.md) and [FLOW_README.md](FLOW_README.md).
 
 ## Wired for Claude Code (`.claude/`)

@@ -14,6 +14,11 @@ Risky feature. Scheduled jobs, repository permissions and production deployments
 
 ## Proposed workflow
 
+Implementation update, 18 December 2026. The repository is public. Use the
+[encrypted queue and activation procedure](../article-scheduling.md) for the
+chat phase. Dashboard work is deferred. The local implementation does not
+activate GitHub Actions or change Vercel settings.
+
 1. Draft and review locally using the existing publish-article workflow. Keep `draft: true` and unapproved files, assets and interview notes out of commits and uploads.
 2. After explicit approval of the reviewed version and publication time, record the approved MDX in a separate scheduling directory outside `apps/web`. Record the requested time in UTC and display it to Neeraj in Asia/Kolkata. Commit only the approved material with authorization. Keep the article out of the live content directory until due.
 3. Run a GitHub Actions scheduled check, initially every 15 minutes, with a manual run option. Check the default branch for approved, due items. Validate slug uniqueness, frontmatter, assets and approval records. Promote each due file into `apps/web/content/articles/`, set `draft: false` and set `publishedAt` to the approved time.

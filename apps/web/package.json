@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "next dev",
     "article:new": "node scripts/new-article.mjs",
+    "article:schedule": "node scripts/schedule.mjs",
+    "article:schedule:test": "node --test scripts/schedule.test.mjs",
     "article:preview": "node scripts/preview.mjs",
     "article:verify": "npm run build && npm run check:articles",
     "build": "next build",

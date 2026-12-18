@@ -1,0 +1,106 @@
+name: Scheduled articles
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish due articles after verification
+        type: boolean
+        default: false
+
+concurrency:
+  group: scheduled-articles
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: >-
+      github.ref_name == github.event.repository.default_branch &&
+      github.ref_type == 'branch' &&
+      (github.event_name == 'workflow_dispatch' || vars.ARTICLE_SCHEDULER_ENABLED == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CAN_PUBLISH: ${{ vars.ARTICLE_SCHEDULER_ENABLED == 'true' && (github.event_name == 'schedule' || inputs.publish) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check for due entries before installing dependencies
+        id: clock
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const dir = 'scheduled-articles';
+          const files = fs.existsSync(dir) ? fs.readdirSync(dir) : [];
+          const due = files.filter(file => file.endsWith('.json')).some(file => {
+            const time = Date.parse(JSON.parse(fs.readFileSync(dir + '/' + file)).publishAt);
+            if (!Number.isFinite(time)) throw Error('Invalid schedule');
+            return time <= Date.now();
+          });
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, 'due=' + due + '\n');
+          NODE
+      - uses: pnpm/action-setup@v4
+        if: steps.clock.outputs.due == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.clock.outputs.due == 'true'
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Prepare and verify in the temporary checkout
+        if: steps.clock.outputs.due == 'true'
+        run: |
+          pnpm install --frozen-lockfile
+          cd apps/web
+          node --test scripts/schedule.test.mjs
+      - name: Prepare due articles
+        if: steps.clock.outputs.due == 'true'
+        env:
+          ARTICLE_SCHEDULE_KEY: ${{ secrets.ARTICLE_SCHEDULE_KEY }}
+        run: |
+          cd apps/web
+          node scripts/schedule.mjs release > "$RUNNER_TEMP/due"
+      - name: Check the production build
+        if: steps.clock.outputs.due == 'true'
+        run: |
+          cd apps/web
+          pnpm run lint
+          pnpm run typecheck
+          pnpm run article:verify
+          cat "$RUNNER_TEMP/due" >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit only the verified articles and queue removals
+        if: steps.clock.outputs.due == 'true' && env.CAN_PUBLISH == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          while read -r slug; do
+            [[ "$slug" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || exit 1
+            id=$(printf '%s' "$slug" | sha256sum | cut -d' ' -f1)
+            git add -- "scheduled-articles/$id.json" "apps/web/content/articles/$slug.mdx"
+          done < "$RUNNER_TEMP/due"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish scheduled articles'
+          gh auth setup-git
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+      - name: Wait for the production site
+        if: steps.clock.outputs.due == 'true' && env.CAN_PUBLISH == 'true'
+        run: |
+          check_live() {
+            local site=https://gametechguides.com
+            curl -fsS --max-time 15 "$site/sitemap.xml" -o "$RUNNER_TEMP/map" || return 1
+            curl -fsS --max-time 15 "$site/articles" -o "$RUNNER_TEMP/index" || return 1
+            while read -r slug; do
+              grep -Fq "/articles/$slug</loc>" "$RUNNER_TEMP/map" || return 1
+              grep -Fq "href=\"/articles/$slug\"" "$RUNNER_TEMP/index" || return 1
+              curl -fsS --max-time 15 "$site/articles/$slug" -o /dev/null || return 1
+            done < "$RUNNER_TEMP/due"
+          }
+          for attempt in {1..20}; do
+            if check_live; then exit 0; fi
+            sleep 15
+          done
+          echo "::error::Push succeeded. Inspect the Vercel deployment before retrying."
+          exit 1
