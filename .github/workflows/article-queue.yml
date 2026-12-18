@@ -23,11 +23,12 @@ jobs:
       - id: queue
         run: |
           node --test apps/web/scripts/release-slots.test.mjs
-          times=$(node apps/web/scripts/release-slots.mjs)
+          args=()
           # Exercise the complete wake-up path on installation with an empty queue.
           if [[ "$GITHUB_EVENT_NAME" == push && ! -d scheduled-articles ]]; then
-            times="[$(node -p 'Date.now() + 15000')]"
+            args+=(--probe)
           fi
+          times=$(node apps/web/scripts/release-slots.mjs "${args[@]}")
           echo "times=$times" >> "$GITHUB_OUTPUT"
           echo "Upcoming UTC timestamps (ms): $times" >> "$GITHUB_STEP_SUMMARY"
   fallback:
@@ -38,9 +39,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        time: ${{ fromJSON(needs.slots.outputs.times) }}
+        include: ${{ fromJSON(needs.slots.outputs.times) }}
     uses: ./.github/workflows/scheduled-articles.yml
     with:
       wait_until: ${{ matrix.time }}
+      days: ${{ matrix.days }}
+      blocks: ${{ matrix.blocks }}
+      hours: ${{ matrix.hours }}
     secrets:
       ARTICLE_SCHEDULE_KEY: ${{ secrets.ARTICLE_SCHEDULE_KEY }}

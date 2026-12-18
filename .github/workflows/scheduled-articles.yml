@@ -2,6 +2,15 @@ name: Scheduled articles
 on:
   workflow_call:
     inputs:
+      days:
+        type: number
+        default: 0
+      blocks:
+        type: number
+        default: 0
+      hours:
+        type: number
+        default: 0
       wait_until:
         type: number
         required: true
@@ -19,8 +28,38 @@ permissions:
   contents: write
 
 jobs:
+  days:
+    if: "!cancelled() && !failure() && github.event_name == 'push' && inputs.days > 0"
+    permissions: {}
+    runs-on: ubuntu-latest
+    environment:
+      name: article-delay-${{ inputs.days }}
+      deployment: false
+    steps:
+      - run: date -u
+  blocks:
+    needs: days
+    if: "!cancelled() && !failure() && github.event_name == 'push' && inputs.blocks > 0"
+    permissions: {}
+    runs-on: ubuntu-latest
+    environment:
+      name: article-delay-${{ inputs.blocks }}
+      deployment: false
+    steps:
+      - run: date -u
+  hours:
+    needs: blocks
+    if: "!cancelled() && !failure() && github.event_name == 'push' && inputs.hours > 0"
+    permissions: {}
+    runs-on: ubuntu-latest
+    environment:
+      name: article-delay-${{ inputs.hours }}
+      deployment: false
+    steps:
+      - run: date -u
   wait:
-    if: github.event_name == 'push' && github.ref_name == github.event.repository.default_branch && vars.ARTICLE_SCHEDULER_ENABLED == 'true'
+    needs: hours
+    if: "!cancelled() && !failure() && github.event_name == 'push' && github.ref_name == github.event.repository.default_branch && vars.ARTICLE_SCHEDULER_ENABLED == 'true'"
     permissions: {}
     runs-on: ubuntu-latest
     timeout-minutes: 65
