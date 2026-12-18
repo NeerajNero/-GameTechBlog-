@@ -1,0 +1,46 @@
+name: Article queue fallback
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scheduled-articles/*.json'
+      - '.github/workflows/article-queue.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  slots:
+    if: github.ref == 'refs/heads/main' && vars.ARTICLE_SCHEDULER_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    outputs:
+      times: ${{ steps.queue.outputs.times }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: queue
+        run: |
+          node --test apps/web/scripts/release-slots.test.mjs
+          times=$(node apps/web/scripts/release-slots.mjs)
+          # Exercise the complete wake-up path on installation with an empty queue.
+          if [[ "$GITHUB_EVENT_NAME" == push && ! -d scheduled-articles ]]; then
+            times="[$(node -p 'Date.now() + 15000')]"
+          fi
+          echo "times=$times" >> "$GITHUB_OUTPUT"
+          echo "Upcoming UTC timestamps (ms): $times" >> "$GITHUB_STEP_SUMMARY"
+  fallback:
+    needs: slots
+    if: github.event_name == 'push' && needs.slots.outputs.times != '[]'
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        time: ${{ fromJSON(needs.slots.outputs.times) }}
+    uses: ./.github/workflows/scheduled-articles.yml
+    with:
+      wait_until: ${{ matrix.time }}
+    secrets:
+      ARTICLE_SCHEDULE_KEY: ${{ secrets.ARTICLE_SCHEDULE_KEY }}

@@ -37,6 +37,20 @@ Report the article, date, time, proposed URL and whether the change is local, qu
 4. Land the workflow on main. Confirm main is still the default and Vercel production branch, that Actions can push the release commit under branch protection, and that Vercel accepts the bot identity. Keep ARTICLE_SCHEDULER_ENABLED unset during rehearsal. Test a due synthetic entry in an isolated repository and Vercel test project. Manual dispatch with publish unchecked validates due entries without pushing. An empty queue exercises only the clock check. Public Actions logs can show due slugs and build errors.
 5. After a successful rehearsal and authorization for production activation, set repository variable ARTICLE_SCHEDULER_ENABLED to true. Scheduled runs check at minutes 05, 20, 35 and 50 UTC each hour. Allow for queue and build delays. Manual dispatch also needs publish checked to push. Disable the variable and stop in-flight runs to pause.
 
+## Queue push fallback
+
+A change under scheduled-articles on main starts a second check for up to four distinct
+release times in the next hour. It uses a GitHub-hosted runner per slot for up to
+60 minutes. Waiting jobs have no repository permissions. The publisher checks the
+latest main branch after waiting, so a cancelled or moved article stays out of the
+release. The timer and fallback share the same publication lock. Stop in-flight
+jobs as well as disabling the variable for an emergency pause.
+
+For articles scheduled further ahead, check the scheduled event history before
+relying on the timer. The fallback only looks ahead when the queue changes.
+Manual dispatch of Article queue fallback lists slots only. To release overdue
+entries, use Scheduled articles with publish enabled after checking the queue.
+
 ## Recovery
 
 - Check the Actions event type. A successful manual dispatch does not prove the timer fired. If a slot passes without a scheduled run, check the remote queue, current main commit, in-flight runs and live site before dispatching the workflow with publish enabled. Never manually re-add a released file.
