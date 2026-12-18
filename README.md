@@ -4,7 +4,7 @@ GameTechGuides is a live gaming and tech content site focused on practical guide
 setup notes, hardware explainers, game streaming, retro gaming, and player-focused
 hands-on impressions.
 
-Live site: https://gametechguides.com
+Live site: https://www.gametechguides.com
 
 ## Stack
 
@@ -55,7 +55,8 @@ pnpm --dir apps/web build
 For production SEO checks, build with the live site URL:
 
 ```bash
-NEXT_PUBLIC_SITE_URL=https://gametechguides.com VERCEL_ENV=production pnpm --dir apps/web build
+NEXT_PUBLIC_SITE_URL=https://www.gametechguides.com VERCEL_ENV=production pnpm --dir apps/web build
+NEXT_PUBLIC_SITE_URL=https://www.gametechguides.com VERCEL_ENV=production pnpm --dir apps/web exec node scripts/check-seo.mjs
 ```
 
 ## Content Workflow
@@ -104,10 +105,10 @@ Future articles should generally use:
 
 ## Production Notes
 
-- Production domain: `https://gametechguides.com`
-- Production env var: `NEXT_PUBLIC_SITE_URL=https://gametechguides.com`
-- Sitemap: `https://gametechguides.com/sitemap.xml`
-- Robots: `https://gametechguides.com/robots.txt`
+- Production domain: `https://www.gametechguides.com`
+- Production env var: `NEXT_PUBLIC_SITE_URL=https://www.gametechguides.com`
+- Sitemap: `https://www.gametechguides.com/sitemap.xml`
+- Robots: `https://www.gametechguides.com/robots.txt`
 - Public contact: `gametechguides@gmail.com`
 
 ### AdSense activation

@@ -2,11 +2,15 @@
 
 ## Status
 
+Use the www origin for production metadata and live release checks. Single-article
+archives stay accessible and are excluded from the sitemap with noindex, follow.
+The SEO workflow checks both production and preview builds.
+
 Chat scheduling uses the [encrypted queue](../features/article-scheduling.md).
 The GitHub worker defaults to disabled. Check the repository variable and
 production deployment before confirming automatic publishing.
 
-GameTechGuides is a live production content site at `https://gametechguides.com`.
+GameTechGuides is a live production content site at `https://www.gametechguides.com`.
 The site has published articles, production SEO behavior, Search Console setup,
 sitemap/robots, Cloudinary article image handling, logo/favicon assets,
 scan-friendly article components, and future article pattern documentation.
@@ -47,11 +51,11 @@ scan-friendly article components, and future article pattern documentation.
 - Pre-launch lint, typecheck, build, smoke checks, sitemap/robots checks, and JSON-LD/canonical inspection passed locally.
 - Vercel pre-domain deployment fix implemented so missing `NEXT_PUBLIC_SITE_URL` no longer blocks temporary Vercel builds.
 - Vercel production/preview build simulations passed after the fix.
-- Production-domain SEO and branding inspection completed for `https://gametechguides.com`.
-- Production site is live at `https://gametechguides.com`.
+- Production-domain SEO and branding inspection completed for `https://www.gametechguides.com`.
+- Production site is live at `https://www.gametechguides.com`.
 - Search Console is configured for the production domain.
 - Sitemap and robots are live for the production domain.
-- Published articles are indexable in production when `NEXT_PUBLIC_SITE_URL=https://gametechguides.com` and `VERCEL_ENV=production`.
+- Published articles are indexable in production when `NEXT_PUBLIC_SITE_URL=https://www.gametechguides.com` and `VERCEL_ENV=production`.
 - Site branding changed from GameTechBlog to GameTechGuides in shared config, user-facing trust pages, package metadata, and article publisher JSON-LD.
 - Local GameTechGuides brand assets are stored under `apps/web/public/brand/`.
 - Header branding uses the local square icon, visible `GameTechGuides` text, and a compact subtitle; the wide logo is not used in the header.
@@ -111,6 +115,6 @@ Also validate representative live pages with Google Rich Results Test.
 - Cloudinary is delivery-only; no upload/admin system, SDK, signed uploads, credentials, or backend routes are included.
 - RSS, analytics, affiliate links, backend, database, auth, CMS, and Docker remain deferred; AdSense code is wired but inert until `NEXT_PUBLIC_ADSENSE_CLIENT_ID` is set.
 - Vercel preview deployments can build without `NEXT_PUBLIC_SITE_URL` and should remain noindex.
-- Production Vercel should keep `NEXT_PUBLIC_SITE_URL=https://gametechguides.com`.
+- Production Vercel should keep `NEXT_PUBLIC_SITE_URL=https://www.gametechguides.com`.
 - The public contact email is `gametechguides@gmail.com`.
 - Historical reports, plans, and decisions may still use MVP terminology because they document earlier development phases.

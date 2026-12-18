@@ -12,6 +12,10 @@ export type CategoryTerm = TaxonomyTerm & {
   description: string;
 };
 
+export function isIndexableArchive(term: TaxonomyTerm): boolean {
+  return term.count >= 2;
+}
+
 const categoryDescriptions: Record<string, string> = {
   "Gaming Guides":
     "Practical walkthroughs, starter advice, and gameplay notes for players who want clearer decisions in-game.",
@@ -89,7 +93,7 @@ function buildTagMap(articles: Article[]): Map<string, TaxonomyTerm> {
   const seen = new Map<string, string>();
 
   for (const article of articles) {
-    for (const label of article.tags) {
+    for (const label of new Set(article.tags)) {
       const slug = slugify(label);
       assertUniqueSlug(seen, slug, label, "tag");
 

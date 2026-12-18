@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ArticleList } from "@/components/blog/article-list";
 import { SectionHeading } from "@/components/blog/section-heading";
 import {
+  isIndexableArchive,
   getArticlesByTagSlug,
   getTagBySlug,
   getTagSlugs,
@@ -30,6 +31,7 @@ export function generateMetadata({ params }: TagPageProps) {
   }
 
   return createPageMetadata({
+    indexable: isIndexableArchive(tag),
     title: `${tag.label} Articles`,
     description: `Hands-on gaming guides, reviews, and setup advice tagged ${
       tag.label

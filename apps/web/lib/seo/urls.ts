@@ -29,7 +29,9 @@ export function getSiteUrl(): string {
   const vercelUrl = process.env.VERCEL_URL?.trim();
 
   if (configuredUrl) {
-    return normalizeSiteUrl(configuredUrl);
+    // Keep older apex configurations aligned with the production redirect.
+    const origin = normalizeSiteUrl(withHttps(configuredUrl));
+    return origin === "https://gametechguides.com" ? "https://www.gametechguides.com" : origin;
   }
 
   if (vercelUrl) {

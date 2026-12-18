@@ -28,11 +28,13 @@ function createImageMetadata(imagePath: string | undefined, alt: string) {
 export function createPageMetadata({
   title,
   description,
-  path = "/"
+  path = "/",
+  indexable = true
 }: {
   title: string;
   description: string;
   path?: string;
+  indexable?: boolean;
 }): Metadata {
   const url = absoluteUrl(path);
   const images = createImageMetadata(siteConfig.defaultOgImage, title);
@@ -58,7 +60,7 @@ export function createPageMetadata({
       description,
       ...(images ? { images: images.map((image) => image.url) } : {})
     },
-    robots
+    robots: indexable ? robots : { index: false, follow: robots.follow }
   };
 }
 

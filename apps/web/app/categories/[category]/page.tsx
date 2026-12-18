@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ArticleList } from "@/components/blog/article-list";
 import { SectionHeading } from "@/components/blog/section-heading";
 import {
+  isIndexableArchive,
   getArticlesByCategorySlug,
   getCategories,
   getCategoryBySlug,
@@ -30,6 +31,7 @@ export function generateMetadata({ params }: CategoryPageProps) {
   }
 
   return createPageMetadata({
+    indexable: isIndexableArchive(category),
     title: `${category.label} Articles`,
     description: `${category.description} Browse ${category.count} published ${
       category.count === 1 ? "article" : "articles"

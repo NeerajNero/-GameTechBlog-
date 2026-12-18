@@ -1,0 +1,56 @@
+name: SEO regression tests
+on:
+  push:
+    branches: [main]
+    paths: ['apps/web/**', '.github/workflows/seo.yml']
+  pull_request:
+    paths: ['apps/web/**', '.github/workflows/seo.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        environment: [production, preview]
+    env:
+      VERCEL_ENV: ${{ matrix.environment }}
+      NEXT_PUBLIC_SITE_URL: https://gametechguides.com
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Exercise archive membership changes in the disposable preview checkout
+        if: matrix.environment == 'preview'
+        working-directory: apps/web
+        run: |
+          node --input-type=module <<'NODE'
+          import { writeFileSync } from "node:fs";
+          import matter from "gray-matter";
+          for (const slug of ["first", "second", "unpublished"]) {
+            const tags = ["Two posts", slug, slug];
+            if (slug === "unpublished") tags.push("first");
+            const source = matter.stringify("Archive membership test.", {
+              slug, title: slug, description: "Test fixture", tags, category: "Test topic",
+              draft: slug === "unpublished", featured: false, author: "Test fixture",
+              publishedAt: "2026-01-01", updatedAt: "2026-01-01",
+              seoTitle: slug, seoDescription: "Test fixture for archive membership"
+            });
+            writeFileSync("content/articles/" + slug + ".mdx", source, { flag: "wx" });
+          }
+          NODE
+      - run: |
+          cd apps/web
+          node --test scripts/check-release.test.mjs scripts/schedule.test.mjs
+          pnpm run article:verify
+          node scripts/check-seo.mjs

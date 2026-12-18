@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getPublishedArticles } from "@/lib/content/articles";
-import { getCategories, getTags } from "@/lib/content/taxonomy";
+import { getCategories, getTags, isIndexableArchive } from "@/lib/content/taxonomy";
 import { absoluteUrl } from "@/lib/seo/urls";
 
 const staticRoutes: Array<{
@@ -23,7 +23,6 @@ const staticRoutes: Array<{
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticEntries = staticRoutes.map((route) => ({
     url: absoluteUrl(route.path),
-    lastModified: new Date(),
     changeFrequency: route.changeFrequency,
     priority: route.priority
   }));
@@ -35,16 +34,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: article.featured ? 0.8 : 0.7
   }));
 
-  const categoryEntries = getCategories().map((category) => ({
+  const categoryEntries = getCategories().filter(isIndexableArchive).map((category) => ({
     url: absoluteUrl(`/categories/${category.slug}`),
-    lastModified: new Date(),
     changeFrequency: "weekly" as const,
     priority: 0.6
   }));
 
-  const tagEntries = getTags().map((tag) => ({
+  const tagEntries = getTags().filter(isIndexableArchive).map((tag) => ({
     url: absoluteUrl(`/tags/${tag.slug}`),
-    lastModified: new Date(),
     changeFrequency: "weekly" as const,
     priority: 0.5
   }));
