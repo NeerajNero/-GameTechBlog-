@@ -1,14 +1,8 @@
-name: Scheduled articles
+name: Preview scheduler rehearsal
 on:
-  schedule:
-    - cron: '7,22,37,52 * * * *'
-  workflow_dispatch:
-    inputs:
-      publish:
-        description: Publish due articles after verification
-        type: boolean
-        default: false
-
+  push:
+    branches: [codex/scheduler-rehearsal]
+    paths: ['scheduled-articles/*.json', '.github/workflows/scheduled-articles.yml']
 concurrency:
   group: scheduled-articles
   cancel-in-progress: false
@@ -18,14 +12,11 @@ permissions:
 
 jobs:
   publish:
-    if: >-
-      github.ref_name == github.event.repository.default_branch &&
-      github.ref_type == 'branch' &&
-      (github.event_name == 'workflow_dispatch' || vars.ARTICLE_SCHEDULER_ENABLED == 'true')
+    if: github.ref == 'refs/heads/codex/scheduler-rehearsal' && github.actor == 'NeerajNero'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      CAN_PUBLISH: ${{ vars.ARTICLE_SCHEDULER_ENABLED == 'true' && (github.event_name == 'schedule' || inputs.publish) }}
+      CAN_PUBLISH: 'true'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -84,23 +75,5 @@ jobs:
           done < "$RUNNER_TEMP/due"
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish scheduled articles'
           gh auth setup-git
+          test "$GITHUB_REF_NAME" = codex/scheduler-rehearsal
           git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
-      - name: Wait for the production site
-        if: steps.clock.outputs.due == 'true' && env.CAN_PUBLISH == 'true'
-        run: |
-          check_live() {
-            local site=https://gametechguides.com
-            curl -fsS --max-time 15 "$site/sitemap.xml" -o "$RUNNER_TEMP/map" || return 1
-            curl -fsS --max-time 15 "$site/articles" -o "$RUNNER_TEMP/index" || return 1
-            while read -r slug; do
-              grep -Fq "/articles/$slug</loc>" "$RUNNER_TEMP/map" || return 1
-              grep -Fq "href=\"/articles/$slug\"" "$RUNNER_TEMP/index" || return 1
-              curl -fsS --max-time 15 "$site/articles/$slug" -o /dev/null || return 1
-            done < "$RUNNER_TEMP/due"
-          }
-          for attempt in {1..20}; do
-            if check_live; then exit 0; fi
-            sleep 15
-          done
-          echo "::error::Push succeeded. Inspect the Vercel deployment before retrying."
-          exit 1
