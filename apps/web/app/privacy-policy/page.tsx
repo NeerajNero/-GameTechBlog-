@@ -1,3 +1,4 @@
+import DocumentLink from "@/components/layout/document-link";
 import { StaticPage } from "@/components/layout/static-page";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
@@ -15,7 +16,7 @@ export default function PrivacyPolicyPage() {
       title="Privacy policy"
       description="This policy explains what data is processed when you read GameTechGuides, how cookies and advertising work on the site, and the choices you have.">
       <p>
-        <strong>Last updated: August 18, 2026.</strong> GameTechGuides
+        <strong>Last updated: December 19, 2026.</strong> GameTechGuides
         (gametechguides.com) is a public gaming and tech publication. The site does
         not require accounts, does not offer comments, and does not ask you to submit
         personal information to read articles.
@@ -32,8 +33,11 @@ export default function PrivacyPolicyPage() {
       </p>
 
       <h2>Display preferences</h2>
-        <p>Choosing Light or Dark saves that preference in this browser&apos;s local storage. Choosing System clears the saved preference and follows your device settings.</p>
-        <h2>Cookies</h2>
+      <p>
+        Choosing Light or Dark saves that preference in this browser&apos;s local storage.
+        Choosing System clears the saved preference and follows your device settings.
+      </p>
+      <h2>Cookies</h2>
       <p>
         Cookies are small files stored by your browser. GameTechGuides itself does not
         set cookies for accounts or tracking, but third-party services used on the
@@ -44,8 +48,10 @@ export default function PrivacyPolicyPage() {
 
       <h2>Advertising and Google AdSense</h2>
       <p>
-        GameTechGuides uses, or may use, Google AdSense to display advertising. The
-        following disclosures apply when ads are served:
+        We may show Google AdSense ads on the homepage and published articles.
+        When your browser loads Google&apos;s advertising code, it can send Google
+        the page address and your IP address. Google and its partners may use
+        this information to deliver and measure ads and detect fraud.
       </p>
       <p>
         Third-party vendors, including Google, use cookies to serve ads based on your
@@ -74,10 +80,29 @@ export default function PrivacyPolicyPage() {
         </a>
         .
       </p>
+      <h2 id="privacy-choices">How to change your advertising choices</h2>
       <p>
-        Visitors in the European Economic Area, the United Kingdom, and Switzerland
-        are shown a consent message before any personalized advertising cookies are
-        used, and can choose non-personalized ads instead.
+        In the European Economic Area, the United Kingdom and Switzerland,
+        Google&apos;s consent message lets you choose <strong>Consent</strong>,{" "}
+        <strong>Do not consent</strong> or <strong>Manage options</strong> to
+        review individual purposes and partners. Declining consent may still
+        allow limited ads.
+      </p>
+      <p>
+        To change or withdraw consent, open the{" "}
+        <DocumentLink className="font-bold text-circuit" href="/">homepage</DocumentLink> or a published
+        article and look for <strong>Privacy and cookie settings</strong> at the
+        bottom of the page. Google displays these controls where applicable.
+        This policy page does not load advertising code.
+      </p>
+      <p>
+        In some US states, you may have the right to opt out of the sale or
+        sharing of personal information or its use for targeted advertising.
+        Where available, open <strong>Do Not Sell or Share My Personal Information</strong>{" "}
+        at the bottom of the homepage or a published article to review or change
+        your choice. If you cannot
+        find the controls or want to make a privacy request,{" "}
+        <a className="font-bold text-circuit" href="#privacy-contact">contact us</a>.
       </p>
 
       <h2>Images and embedded content</h2>
@@ -113,7 +138,7 @@ export default function PrivacyPolicyPage() {
         knowingly collect personal information from children.
       </p>
 
-      <h2>Changes and contact</h2>
+      <h2 id="privacy-contact">Changes and contact</h2>
       <p>
         This policy is updated when site features change, and the date at the top
         reflects the latest revision. Questions about privacy on GameTechGuides can be

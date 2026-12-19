@@ -64,6 +64,22 @@ If manual placements come later, consider these positions.
 
 Ads should not hide the answer, create layout shift, or make mobile reading feel cramped.
 
+## Regional privacy checks
+
+Google delivers regional controls through the existing loader. Keep the policy
+page free of ad scripts and link readers back to the homepage. The static checks
+verify the instructions and links, but cannot confirm Google's message delivery.
+
+- The published English US opt-out message targets all current and future
+  supported US states on gametechguides.com. Its optional logo is off.
+- After approval, use [Google's test instructions](https://support.google.com/adsense/answer/10924669)
+  in a clean browser profile on the homepage and an article. Test the European
+  choices, reopening and withdrawing consent, and the US opt-out link after
+  publication. Check desktop and mobile. Never click an ad during testing.
+- Check the Sites table for ads.txt authorization after a recrawl. If it still
+  says Not found, check the apex redirect, www response and crawler access.
+  Verify Auto ads exclusions separately before enabling ads.
+
 ## Trust Rules
 
 - Label sponsored or affiliate content.

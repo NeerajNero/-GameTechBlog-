@@ -41,11 +41,34 @@ for (const page of pages) {
   assert.equal(verification, enabled && page === "index.html" ? client : undefined, page);
 }
 
+// Inspect visible policy content, excluding the footer and Next hydration data.
+const policy = read("privacy-policy.html").match(/<article\b[^>]*>([\s\S]*?)<\/article>/)?.[1];
+assert(policy, "Missing privacy policy body");
+const copy = policy.replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
+for (const disclosure of [
+  /Google AdSense/, /prior visits/, /IP address/, /European Economic Area/,
+  /United Kingdom/, /Switzerland/, /Consent, Do not consent or Manage options/,
+  /withdraw consent/i, /Privacy and cookie settings/i, /US states/,
+  /opt out of the sale or sharing/i, /targeted advertising/i,
+  /Do Not Sell or Share My Personal Information/
+]) assert.match(copy, disclosure);
+assert.doesNotMatch(copy, /choose non-personalized ads instead/i);
+for (const href of [
+  "/", "#privacy-contact", "mailto:gametechguides@gmail.com",
+  "https://www.google.com/settings/ads", "https://www.aboutads.info/choices",
+  "https://policies.google.com/technologies/partner-sites"
+]) assert(policy.includes(`href="${href}"`), "Missing privacy link " + href);
+assert(policy.includes('id="privacy-contact"'));
+assert.doesNotMatch(policy, /<iframe\b|<script\b/i);
+
 const ads = read("ads.txt.body").trim();
 if (client) {
+  const { headers } = JSON.parse(read("ads.txt.meta"));
+  assert.match(headers["content-type"], /^text\/plain\b/i);
+  assert.doesNotMatch(read("robots.txt.body"), /^Disallow:\s*\/ads(?:\.txt)?\s*$/im);
   assert.equal(ads, `google.com, ${client.slice(3)}, DIRECT, f08c47fec0942fa0`);
 } else {
   assert.equal(JSON.parse(read("ads.txt.meta")).status, 404);
   assert(!ads.includes("pub-"));
 }
-console.log(`AdSense checked on ${pages.size} pages. ${loaders} loaders. Verification and ads.txt passed.`);
+console.log(`AdSense checked on ${pages.size} pages. ${loaders} loaders. Privacy, verification and ads.txt passed.`);

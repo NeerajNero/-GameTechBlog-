@@ -4,7 +4,10 @@
 
 Phase 4A limits the AdSense loader to published article bodies and the
 populated homepage. See [placement and verification checks](../ads-affiliate-patterns.md).
-Regional consent and AdSense account settings need separate verification.
+Phase 4B updates the privacy policy and tests the rendered consent instructions
+and ads.txt in the SEO build matrix. As of December 19, 2026 AdSense lists both
+the European and US messages as published. Regional delivery is unverified. See the
+[regional checks](../ads-affiliate-patterns.md#regional-privacy-checks) before launch.
 
 Use the www origin for production metadata and live release checks. Single-article
 archives stay accessible and are excluded from the sitemap with noindex, follow.
