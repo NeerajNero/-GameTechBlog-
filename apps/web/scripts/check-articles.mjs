@@ -17,9 +17,17 @@ for (const file of readdirSync(directory).filter(name => name.endsWith(".mdx")))
   published.set(data.slug, content);
 }
 
+const guideTools = new Map([
+  ["best-router-setup-ps-remote-play-steam-link", "remote-play-troubleshooter"],
+  ["best-ssd-setup-large-gaming-libraries", "ssd-storage-calculator"]
+]);
 let tables = 0;
 for (const [slug, content] of published) {
   const html = readFileSync(`.next/server/app/articles/${slug}.html`, "utf8");
+  for (const [guide, id] of guideTools) {
+    assert.equal(html.includes(`aria-labelledby="${id}"`), slug === guide, `${slug}: unexpected ${id} placement`);
+    if (slug === guide) assert.ok(html.includes(`href="#${id}"`), `${slug}: missing tool link`);
+  }
   const expected = content.split(/^```/m).filter((_, index) => index % 2 === 0)
     .join("\n").match(/^\|(?:\s*:?-{3,}:?\s*\|)+\s*$/gm)?.length ?? 0;
   const actual = html.match(/<table\b/g)?.length ?? 0;

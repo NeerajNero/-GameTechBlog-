@@ -4,6 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "test": "node --experimental-strip-types --test scripts/*.test.mjs scripts/storage.test.mts",
     "dev": "next dev",
     "article:new": "node scripts/new-article.mjs",
     "article:schedule": "node scripts/schedule.mjs",

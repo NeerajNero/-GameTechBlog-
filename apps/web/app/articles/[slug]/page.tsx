@@ -5,6 +5,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArticleHeader } from "@/components/blog/article-header";
 import { ArticleQuickTake } from "@/components/blog/article-quick-take";
+import { RemotePlayTroubleshooter } from "@/components/blog/remote-play-troubleshooter";
+import { StorageCalculator } from "@/components/blog/storage-calculator";
 import { MdxContent } from "@/components/blog/mdx-content";
 import { RelatedArticles } from "@/components/blog/related-articles";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -22,6 +24,11 @@ type ArticlePageProps = {
     slug: string;
   };
 };
+
+const guideTools = new Map([
+  ["best-router-setup-ps-remote-play-steam-link", { title: "Remote Play troubleshooter", Component: RemotePlayTroubleshooter }],
+  ["best-ssd-setup-large-gaming-libraries", { title: "SSD storage calculator", Component: StorageCalculator }]
+]);
 
 export function generateStaticParams() {
   return getArticleSlugs().map((slug) => ({ slug }));
@@ -52,8 +59,10 @@ export default function ArticlePage({ params }: ArticlePageProps) {
     .filter(line => line.startsWith("## "))
     .map(line => line.slice(3).trim())
     .filter(title => !/[*_[<]/.test(title) && slugify(title));
+  const tool = guideTools.get(article.slug);
   const contents = (
     <nav aria-label="Article sections" className="mt-3 grid gap-2 text-sm leading-6 text-slate-700">
+      {tool && <a className="font-bold text-circuit hover:underline" href={`#${slugify(tool.title)}`}>{tool.title}</a>}
       {sections.map(title => (
         <a key={title} href={`#${slugify(title)}`} className="hover:text-circuit hover:underline">
           {title}
@@ -118,7 +127,17 @@ export default function ArticlePage({ params }: ArticlePageProps) {
               {contents}
             </details>
           )}
-          {hasInlineQuickTake ? null : <ArticleQuickTake article={article} />}
+          {tool ? (
+            <section
+              aria-labelledby={slugify(tool.title)}
+              className="mx-auto max-w-3xl rounded-2xl border border-circuit/30 bg-surface p-4 shadow-soft sm:p-6"
+            >
+              <h2 id={slugify(tool.title)} className="scroll-mt-20 text-2xl font-black tracking-tight">
+                {tool.title}
+              </h2>
+              <tool.Component />
+            </section>
+          ) : hasInlineQuickTake ? null : <ArticleQuickTake article={article} />}
           <div className="mx-auto mt-8 max-w-3xl">
             <MdxContent source={article.content} />
             <div className="mt-10 border-t pt-5">
