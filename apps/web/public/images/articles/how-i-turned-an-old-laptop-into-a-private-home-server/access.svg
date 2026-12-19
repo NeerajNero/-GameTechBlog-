@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+<rect width="960" height="540" fill="#0a192d"/>
+<g font-family="Arial,sans-serif" fill="#ecf6ff">
+<text x="49" y="69" font-size="41" font-weight="bold">Two routes to my home server</text>
+<g stroke="#4edbc0" stroke-width="5" fill="none"><path d="M100 191H530V264H613"/><path stroke="#efbc76" stroke-dasharray="12 8" d="M100 389H530V264"/><path d="M589 248L609 264 589 280"/></g>
+<g transform="translate(0 0)"><rect x="52" y="142" width="58" height="99" rx="12" fill="#112b42" stroke="#4edbc0" stroke-width="4"/><circle cx="81" cy="226" r="4" fill="white"/><text x="145" y="170" font-size="36" font-weight="bold" fill="#4edbc0">At home</text><text x="145" y="241" font-size="33">Wi-Fi to wired LAN</text></g><g transform="translate(0 198)"><rect x="52" y="142" width="58" height="99" rx="12" fill="#112b42" stroke="#efbc76" stroke-width="4"/><circle cx="81" cy="226" r="4" fill="white"/><text x="145" y="170" font-size="36" font-weight="bold" fill="#efbc76">Away from home</text><text x="145" y="241" font-size="33">Phone via Tailscale</text></g>
+<rect x="633" y="144" width="276" height="222" rx="16" fill="#163651" stroke="#a1cfe1" stroke-width="5"/><path d="M610 383h322l-14 16H624Z" fill="#a1cfe1"/>
+<g text-anchor="middle" font-size="34"><text x="771" y="206" font-weight="bold">i3 laptop</text><text x="771" y="255">Ubuntu</text><rect x="660" y="282" width="222" height="60" rx="10" fill="#22596a"/><text x="771" y="323">Docker</text></g>
+<text x="49" y="506" font-size="28" fill="#b2cddd">Jellyfin   /   Immich   /   Navidrome   /   Vaultwarden</text></g></svg>

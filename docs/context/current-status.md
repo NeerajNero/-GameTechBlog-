@@ -24,9 +24,12 @@ scan-friendly article components, and future article pattern documentation.
 
 ## Completed
 
+- 19 December 2026. Phase 3B updated the Elden Ring, Remote Play, SSD,
+  home server and RTX 5070 Ti articles at their existing URLs. The Elden Ring
+  cover and server access diagram are original, locally hosted SVGs.
 - 18 December 2026. Phase 3A revised eight articles at their existing URLs.
   Updated networking, storage, console and gameplay guidance and corrected
-  image credits. The Elden Ring guide awaits an original or cleared cover.
+  image credits.
   The Vita collection omits an unverified F1 edition. The queue and release
   workflows are unchanged.
 

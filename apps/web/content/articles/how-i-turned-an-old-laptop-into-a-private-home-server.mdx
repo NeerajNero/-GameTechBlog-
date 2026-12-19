@@ -16,14 +16,14 @@ tags:
   - Linux
 author: "Neeraj Sharma"
 publishedAt: "2026-08-18"
-updatedAt: "2026-12-18"
+updatedAt: "2026-12-19"
 coverImage: "https://res.cloudinary.com/dmnkwzic2/image/upload/v1787076154/home-lab-server-latest_gopoaw.jpg"
 coverImageAlt: "AI-generated illustration of a private home lab server setup with networking and containerized services"
 coverImageCredit: "AI-generated illustration"
 featured: false
 draft: false
-seoTitle: "How I Built a Private Home Server With Jellyfin, Immich, and Vaultwarden"
-seoDescription: "I run Jellyfin, Immich, Navidrome and Vaultwarden on an old Intel i3 laptop. Here’s how I access them at home and remotely behind CGNAT."
+seoTitle: "My Old Laptop Home Server: Jellyfin, Immich and Vaultwarden"
+seoDescription: "How I use an old i3 laptop for media, photos and passwords, with a diagram of home and remote access and an update on storage after expanding the disk."
 ---
 
 I had an old laptop doing nothing. An Intel i3-5005U, 8GB of RAM, a 1TB hard drive. Not fast enough to game on, not new enough to feel useful day-to-day. Most people would sell it or forget it in a drawer.
@@ -32,7 +32,7 @@ I turned it into a home server instead.
 
 At home I can open Jellyfin over Wi-Fi. Away from home I can reach the same server through Tailscale. That also works for my photos in Immich, my music in Navidrome and my passwords in Vaultwarden.
 
-This is the story of how I built it, what problem I was solving, and what I actually learned along the way.
+**December 2026 update:** Jellyfin, Immich and Vaultwarden are still running. Storage is about half full, and I haven’t had a significant problem with the setup so far. That still leaves one question worth asking. How would I get my photos back if that one drive failed?
 
 <ArticleQuickTake verdict="A self-hosted home server is one of the most educational infrastructure projects you can build with hardware you already own.">
 
@@ -98,10 +98,10 @@ I joined the server, my phone and my laptop to the same private Tailscale networ
 </ArticleReadMore>
 
 <ArticleImage
-  src="https://res.cloudinary.com/dmnkwzic2/image/upload/v1787076236/home-lab-router-setup_x9tfsq.jpg"
-  alt="Home lab router and networking setup"
-  caption="An illustration of the network setup. I use the LAN at home and Tailscale for remote access."
-  credit="AI-generated illustration"
+  src="/images/articles/how-i-turned-an-old-laptop-into-a-private-home-server/access.svg"
+  alt="At home my phone reaches the laptop over the local network. Away from home it reaches the same laptop through Tailscale. The laptop runs Docker."
+  caption="Two ways into the same laptop. The paths show how I connect, with no private addresses or account details."
+  credit="GameTechGuides diagram based on Neeraj Sharma’s setup"
 />
 
 ## The services running inside Docker
@@ -137,7 +137,9 @@ If photo uploads coincide with a choppy game stream, try the [Remote Play troubl
 
 The Ubuntu install started on 100GB of the disk. The rest was unallocated. Rather than repartitioning manually and risking the install, I used LVM — Logical Volume Manager — to extend the existing volume into the remaining space.
 
-The total usable space went from ~100GB to ~914GB without touching the OS install. It is one of those Linux capabilities that sounds intimidating until you do it once and realize it is exactly what production infrastructure actually uses.
+That took me from about 100 GB to 914 GB of usable space. At roughly half full, I’m already using more than four times what the original volume could hold. I’d have run out of room on that volume while most of the physical disk was still sitting empty.
+
+The extra space is on the same disk. If that disk fails, a second copy in another directory goes with it. My check for a photo backup would be to recover one original from a separate device and open it with the server offline.
 
 The media directory structure on the server:
 
