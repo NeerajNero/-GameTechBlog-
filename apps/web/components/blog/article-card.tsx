@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/layout/document-link";
 import type { Article } from "@/lib/content/types";
 import { getRenderableImageSrc } from "@/lib/content/images";
 import { formatDate } from "@/lib/utils/date";

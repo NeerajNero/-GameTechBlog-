@@ -1,7 +1,8 @@
 import { TagList } from "@/components/blog/tag-list";
 import { getRenderableImageSrc } from "@/lib/content/images";
 import { siteConfig } from "@/lib/site/config";
-import Link from "next/link";
+import Link from "@/components/layout/document-link";
+import { AdSenseLoader } from "@/components/layout/adsense-loader";
 import { notFound } from "next/navigation";
 import { ArticleHeader } from "@/components/blog/article-header";
 import { ArticleQuickTake } from "@/components/blog/article-quick-take";
@@ -77,6 +78,7 @@ export default function ArticlePage({ params }: ArticlePageProps) {
 
   return (
     <article className="bg-paper">
+      {!article.draft && article.content.trim() && <AdSenseLoader />}
       <JsonLd data={createArticleJsonLd(article)} />
       <JsonLd
         data={createBreadcrumbJsonLd([

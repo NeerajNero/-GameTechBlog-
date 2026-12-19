@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/layout/document-link";
 import { siteConfig } from "@/lib/site/config";
 
 const footerLinks = [

@@ -16,10 +16,18 @@ jobs:
     timeout-minutes: 15
     strategy:
       matrix:
-        environment: [production, preview]
+        include:
+          - environment: production
+            ads: configured
+          - environment: production
+            ads: disabled
+          - environment: preview
+            ads: configured
     env:
       VERCEL_ENV: ${{ matrix.environment }}
       NEXT_PUBLIC_SITE_URL: https://gametechguides.com
+      # Synthetic ID for static output checks only. Never use a live publisher.
+      NEXT_PUBLIC_ADSENSE_CLIENT_ID: ${{ matrix.ads == 'configured' && 'ca-pub-0000000000000000' || '' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -51,6 +59,7 @@ jobs:
           NODE
       - run: |
           cd apps/web
-          node --test scripts/check-release.test.mjs scripts/schedule.test.mjs scripts/release-slots.test.mjs
+          pnpm test
           pnpm run article:verify
           node scripts/check-seo.mjs
+          node scripts/check-adsense.mjs

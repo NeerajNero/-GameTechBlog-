@@ -1,6 +1,6 @@
 import { ThemePicker } from "./theme-picker";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/layout/document-link";
 import { siteConfig } from "@/lib/site/config";
 
 const navItems = [

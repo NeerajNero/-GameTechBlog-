@@ -1,4 +1,6 @@
-import Link from "next/link";
+import Link from "@/components/layout/document-link";
+import { AdSenseLoader } from "@/components/layout/adsense-loader";
+import { getProductionAdClient } from "@/lib/site/adsense";
 import { siteConfig } from "@/lib/site/config";
 import { ArticleCard } from "@/components/blog/article-card";
 import { ArticleList } from "@/components/blog/article-list";
@@ -7,11 +9,15 @@ import { getPublishedArticles } from "@/lib/content/articles";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { createPersonJsonLd, createWebsiteJsonLd } from "@/lib/seo/structured-data";
 
-export const metadata = createPageMetadata({
-  title: "Gaming guides, retro games and home tech",
-  description: "Neeraj's hands-on guides to PC and console gaming, handheld favorites and home tech projects.",
-  path: "/"
-});
+const adClient = getProductionAdClient();
+export const metadata = {
+  ...createPageMetadata({
+    title: "Gaming guides, retro games and home tech",
+    description: "Neeraj's hands-on guides to PC and console gaming, handheld favorites and home tech projects.",
+    path: "/"
+  }),
+  ...(adClient ? { other: { "google-adsense-account": adClient } } : {})
+};
 
 const leadSlug = "why-i-still-keep-my-ps-vita-in-2026";
 
@@ -27,6 +33,7 @@ export default function HomePage() {
     <>
       <JsonLd data={createWebsiteJsonLd()} />
       <JsonLd data={createPersonJsonLd()} />
+      {lead && latest.length > 0 && <AdSenseLoader />}
       <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8 lg:py-9">
         <h1 className="sr-only">Gaming guides and stories from Neeraj&apos;s setup</h1>
         {lead && (

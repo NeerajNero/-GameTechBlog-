@@ -2,6 +2,10 @@
 
 ## Status
 
+Phase 4A limits the AdSense loader to published article bodies and the
+populated homepage. See [placement and verification checks](../ads-affiliate-patterns.md).
+Regional consent and AdSense account settings need separate verification.
+
 Use the www origin for production metadata and live release checks. Single-article
 archives stay accessible and are excluded from the sitemap with noindex, follow.
 The SEO workflow checks both production and preview builds.

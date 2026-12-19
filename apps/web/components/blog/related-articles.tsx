@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/layout/document-link";
 import type { Article } from "@/lib/content/types";
 import { ArticleCard } from "@/components/blog/article-card";
 import { SectionHeading } from "@/components/blog/section-heading";

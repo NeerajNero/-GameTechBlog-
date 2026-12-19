@@ -34,7 +34,28 @@ Useful columns:
 
 ## Ad Placement Pattern
 
-AdSense is wired but env-gated (2026-08-18): the loader script and `/ads.txt` activate only when `NEXT_PUBLIC_ADSENSE_CLIENT_ID` is set in Vercel (see `apps/web/lib/site/adsense.ts`). Prefer Auto ads first after approval. If manual placements come later, use these positions:
+AdSense is opt-in per page. Keep the shared layout free of ad scripts.
+Only published articles with body content and a homepage with both editorial
+picks and more stories render the loader. The listing, archives, policies,
+drafts, previews and missing pages do not opt in. Use DocumentLink when
+linking into or out of eligible pages so an executed script cannot persist
+through client-side navigation. In-page links still use normal anchors.
+
+The loader and homepage verification meta tag require a production build,
+production indexing configuration and a valid NEXT_PUBLIC_ADSENSE_CLIENT_ID.
+The ads.txt route remains tied to the configured publisher ID independently.
+The verification tag can stay on a sparse homepage even when ads are off.
+Keep the route checks in scripts/check-adsense.mjs aligned with any changes.
+Run them from apps/web after a build with the same environment. The SEO
+workflow exercises configured production, unconfigured production and
+configured preview builds with a synthetic client ID where needed.
+
+Before enabling ad serving, check consent, policy status and placement
+exclusions in AdSense. Roll back by reverting the placement changes or,
+to stop the loader entirely, clearing the client ID and redeploying. Clearing
+the ID also removes verification and the ads.txt entry.
+
+If manual placements come later, consider these positions.
 
 - After the intro.
 - Between major article sections.
